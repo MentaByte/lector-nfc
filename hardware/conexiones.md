@@ -19,8 +19,8 @@ Todos los pines con el mismo nombre de red van conectados entre sí.
 | D10 | SPI_MOSI | |
 | 3V3 | +3V3 | |
 | GND | GND | |
-| BAT+ (pad trasero) | VBAT_SW | |
-| BAT− (pad trasero) | GND | |
+| 5V | +5V (salida del elevador) | |
+| BAT+ / BAT− | Sin conectar | |
 
 La antena U.FL de la XIAO debe estar siempre conectada.
 
@@ -43,36 +43,31 @@ Verificar el orden contra el módulo físico.
 
 El +5V alimenta la parte de radio (alcance) y el +3.3V la lógica. Van separados, nunca unidos.
 
-## Elevador de voltaje (U2)
+## Alimentación (cargador TP4056 + elevador)
 
-Módulo "Multi-function Mini Boost" (5/8/9/12 V por pads). **Viene de fábrica en 12 V.**
-Para 5 V hay que dejar los pads **A y B abiertos** y medir la salida antes de conectar el PN5180.
-
-| Pin | Red |
-|---|---|
-| IN+ | VBAT_SW |
-| IN− | GND |
-| OUT+ | +5V |
-| OUT− | GND |
-
-## Módulo de vibración (J3)
-
-| Pin | Red |
-|---|---|
-| VCC | +3V3 |
-| GND | GND |
-| IN | VIBE |
-
-## Batería y encendido
+```
+Batería + ──► B+  [Cargador TP4056]  OUT+ ──► Interruptor ──► IN+  [Elevador 5 V]  OUT+ ──┬──► 5V (VBUS) de la XIAO
+Batería − ──► B−                     OUT− ──────────────────► IN−                  OUT− ──┤
+                                                                                         └──► +5V del PN5180
+Todas las tierras (−) unidas.
+```
 
 | Elemento | Conexión |
 |---|---|
-| J1 batería + | VBAT |
-| J1 batería − | GND |
-| SW1 interruptor | VBAT ↔ VBAT_SW |
+| Batería + / − | B+ / B− del cargador (siempre conectada) |
+| Cargador OUT+ | Interruptor → IN+ del elevador |
+| Cargador OUT− | GND |
+| Elevador OUT+ | Pin 5V de la XIAO y +5V del PN5180 |
+| Elevador OUT− | GND |
+| Pads BAT+ / BAT− de la XIAO | Sin conectar |
 
-Para cargar la batería por USB, el interruptor debe estar encendido.
-Mientras se programa por USB, la batería debe estar conectada y encendida (el PN5180 recibe sus 5 V del elevador).
+El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y medir antes de conectar.
+
+- **Cargar**: con el interruptor apagado, por el USB-C del cargador. LED rojo cargando, verde lleno.
+- **Programar**: apagar el interruptor antes de conectar el USB de la XIAO. Si no, el elevador y el
+  USB del computador quedan unidos por el pin 5V. (En la PCB lo evita un diodo Schottky.)
+- **Corriente de carga**: el TP4056 suele venir en 1 A. Para la batería de 500 mAh hay que bajarla
+  a unos 400–450 mA cambiando la resistencia RPROG (ver `pcb-prompt.md`).
 
 ## Pasivos recomendados para la PCB
 
@@ -82,8 +77,8 @@ Mientras se programa por USB, la batería debe estar conectada y encendida (el P
 | C1 | 100 µF | +5V → GND | Picos de corriente del PN5180, junto a J2 |
 | C2 | 100 nF | +5V → GND | Desacople, junto a J2 |
 | C3 | 10 µF | +3V3 → GND | Desacople, junto a la XIAO |
-| R2 | 100 kΩ | VBAT_SW → VBAT_SENSE | Opcional: divisor de batería |
-| R3 | 100 kΩ | VBAT_SENSE → GND | Opcional: divisor de batería |
+| R2 | 470 kΩ | Salida del interruptor → VBAT_SENSE | Opcional: divisor de batería |
+| R3 | 470 kΩ | VBAT_SENSE → GND | Opcional: divisor de batería |
 | C4 | 100 nF | VBAT_SENSE → GND | Opcional: filtra la lectura |
 
 ## Opcionales
