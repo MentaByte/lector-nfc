@@ -35,6 +35,11 @@ permite seguir instalando apps propias por ADB o el "advanced flow".
 Vibración con patrones distintos. El LED del módulo de vibración enciende junto con el motor.
 Un LED de color en escena podría delatar el truco: habrá un "modo show" para apagarlo.
 
+## Encendido y carga (PCB v1)
+En el protoboard el interruptor desconecta la batería, así que solo carga encendido y el LED de carga
+no indica bien el final. En la PCB, un interruptor DPDT corta el PN5180, el elevador, la vibración y
+el LED, mientras la batería sigue conectada al cargador. La XIAO detecta el apagado y entra en deep sleep.
+
 ## Pendientes conocidos
 - Los pines D8 y D9 de la XIAO C3 son de arranque: si el PN5180 impide la carga del programa,
   poner una resistencia de 10 kΩ de NSS a 3V3 (ya incluida en el diseño de la PCB).

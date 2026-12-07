@@ -1,7 +1,8 @@
 # Guía de diseño de la PCB (2 capas, EasyEDA)
 
 FR4, 1.6 mm, HASL. Lo más compacta posible para una caja de bolsillo.
-Las conexiones (netlist) están en `conexiones.md`.
+La especificación completa de la PCB v1 (netlist, interruptor DPDT y reposo profundo) está en `pcb-prompt.md`.
+`conexiones.md` describe el cableado del prototipo en protoboard.
 
 ## Huellas
 
