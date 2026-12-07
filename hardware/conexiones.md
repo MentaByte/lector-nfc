@@ -66,8 +66,8 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 - **Cargar**: con el interruptor apagado, por el USB-C del cargador. LED rojo cargando, verde lleno.
 - **Programar**: apagar el interruptor antes de conectar el USB de la XIAO. Si no, el elevador y el
   USB del computador quedan unidos por el pin 5V. (En la PCB lo evita un diodo Schottky.)
-- **Corriente de carga**: el TP4056 suele venir en 1 A. Para la batería de 500 mAh hay que bajarla
-  a unos 400–450 mA cambiando la resistencia RPROG (ver `pcb-prompt.md`).
+- **Corriente de carga**: el TP4056 carga a ~0.8–1 A, adecuado para la batería de 1000–1100 mAh.
+  Con una batería más pequeña habría que bajarla cambiando la resistencia RPROG (ver `pcb-prompt.md`).
 
 ## Pasivos recomendados para la PCB
 

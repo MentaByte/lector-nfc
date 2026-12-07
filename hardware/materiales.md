@@ -7,7 +7,7 @@
 | 1 | Cargador TP4056 con protección y USB-C | Ajustar corriente de carga a la batería |
 | 1 | Elevador "Multi-function Mini Boost" 5/8/9/12 V | Configurar en 5 V (pads A y B abiertos) |
 | 1 | Módulo de motor de vibración | Ya trae transistor y diodo; tiene LED |
-| 1 | Batería LiPo 3.7 V, 500 mAh | Revisar polaridad del conector |
+| 1 | Batería LiPo 3.7 V, 1000–1100 mAh (tipo 503450) | Revisar polaridad del conector |
 | 1 | Interruptor deslizante | |
 | — | Tags ISO 15693 (ICODE SLIX / SLIX2) | Recomendados por alcance; lo más grandes posible |
 | — | Tags ISO 14443A (NTAG / MIFARE) | Los que vienen con el módulo; menor alcance |
