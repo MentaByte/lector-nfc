@@ -94,7 +94,11 @@ public class MainActivity extends Activity {
     private final List<Uri> songs = new ArrayList<>();
     private final List<String> songNames = new ArrayList<>();
     private int current = 0;
-    private MediaPlayer player;
+    private MediaPlayer player;        // canción actual
+    private boolean playerReady = false;
+    private MediaPlayer nextPlayer;    // siguiente canción, precargada para que suene al instante
+    private boolean nextReady = false;
+    private int nextIndex = -1;
     private TextView nowPlayingView, songsView;
 
     private boolean scanning = false;
@@ -191,6 +195,7 @@ public class MainActivity extends Activity {
 
         loadSongs();
         refreshSongs();
+        preloadCurrent();
     }
 
     private TextView text(String s, int sp, boolean bold) {
@@ -347,6 +352,8 @@ public class MainActivity extends Activity {
         public void onConnectionStateChange(BluetoothGatt g, int status, int newState) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
                 log("Conectado, buscando servicios…");
+                // Intervalo de conexión corto (7.5–15 ms): respuesta más rápida al lector
+                g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
                 ui.post(g::discoverServices);
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 g.close();
@@ -492,6 +499,7 @@ public class MainActivity extends Activity {
         if (picked.isEmpty()) return;
 
         stopPlayer();
+        releaseNext();
         songs.clear();
         songNames.clear();
         for (Uri u : picked) {
@@ -505,6 +513,7 @@ public class MainActivity extends Activity {
         current = 0;
         saveSongs();
         refreshSongs();
+        preloadCurrent();
         log(songs.size() + " canción(es) cargada(s)");
     }
 
@@ -555,26 +564,79 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** Prepara la canción actual. Devuelve false si no se pudo abrir. */
-    private boolean load(int index) {
+    private int wrap(int index) {
+        return ((index % songs.size()) + songs.size()) % songs.size();
+    }
+
+    private MediaPlayer newPlayer(int index) throws Exception {
+        MediaPlayer mp = new MediaPlayer();
+        mp.setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build());
+        mp.setDataSource(this, songs.get(index));
+        return mp;
+    }
+
+    private void onSongFinished(MediaPlayer m) {
+        if (m != player) return;
+        log("Terminó: " + songNames.get(current));
+        next();
+    }
+
+    /** Prepara en segundo plano la canción actual (sin reproducir) y luego la siguiente. */
+    private void preloadCurrent() {
         stopPlayer();
-        current = ((index % songs.size()) + songs.size()) % songs.size();
+        releaseNext();
+        if (songs.isEmpty()) return;
+        current = wrap(current);
         try {
-            MediaPlayer mp = new MediaPlayer();
-            mp.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build());
-            mp.setDataSource(this, songs.get(current));
-            mp.prepare();
-            mp.setOnCompletionListener(m -> {
-                log("Terminó: " + songNames.get(current));
-                if (load(current + 1)) {
-                    player.start();
-                }
-                refreshSongs();
-            });
+            MediaPlayer mp = newPlayer(current);
             player = mp;
+            playerReady = false;
+            mp.setOnPreparedListener(m -> {
+                if (m != player) return;
+                playerReady = true;
+                preloadNext();
+            });
+            mp.setOnCompletionListener(this::onSongFinished);
+            mp.prepareAsync();
+        } catch (Exception e) {
+            player = null;
+            log("No pude abrir " + songNames.get(current) + ": " + e.getMessage());
+        }
+    }
+
+    /** Prepara en segundo plano la canción que sigue a la actual. */
+    private void preloadNext() {
+        releaseNext();
+        if (songs.isEmpty()) return;
+        int idx = wrap(current + 1);
+        try {
+            MediaPlayer mp = newPlayer(idx);
+            nextPlayer = mp;
+            nextIndex = idx;
+            nextReady = false;
+            mp.setOnPreparedListener(m -> {
+                if (m == nextPlayer) nextReady = true;
+            });
+            mp.prepareAsync();
+        } catch (Exception e) {
+            nextPlayer = null;
+        }
+    }
+
+    /** Respaldo: abre una canción de inmediato si no estaba precargada. */
+    private boolean loadNow(int index) {
+        stopPlayer();
+        current = wrap(index);
+        try {
+            MediaPlayer mp = newPlayer(current);
+            mp.prepare();
+            mp.setOnCompletionListener(this::onSongFinished);
+            player = mp;
+            playerReady = true;
+            preloadNext();
             return true;
         } catch (Exception e) {
             log("No pude abrir " + songNames.get(current) + ": " + e.getMessage());
@@ -583,21 +645,35 @@ public class MainActivity extends Activity {
     }
 
     private boolean play() {
-        if (player == null && !load(current)) return false;
+        if ((player == null || !playerReady) && !loadNow(current)) return false;
         if (!player.isPlaying()) player.start();
         refreshSongs();
         return true;
     }
 
     private boolean pause() {
-        if (player != null && player.isPlaying()) player.pause();
+        if (player != null && playerReady && player.isPlaying()) player.pause();
         refreshSongs();
         return true;
     }
 
     private boolean next() {
-        if (!load(current + 1)) return false;
-        player.start();
+        int idx = wrap(current + 1);
+        if (nextPlayer != null && nextReady && nextIndex == idx) {
+            // Cambio instantáneo a la canción ya precargada
+            stopPlayer();
+            player = nextPlayer;
+            playerReady = true;
+            nextPlayer = null;
+            nextReady = false;
+            current = idx;
+            player.setOnCompletionListener(this::onSongFinished);
+            player.start();
+            preloadNext();
+        } else {
+            if (!loadNow(idx)) return false;
+            player.start();
+        }
         refreshSongs();
         return true;
     }
@@ -611,6 +687,16 @@ public class MainActivity extends Activity {
             player.release();
             player = null;
         }
+        playerReady = false;
+    }
+
+    private void releaseNext() {
+        if (nextPlayer != null) {
+            nextPlayer.release();
+            nextPlayer = null;
+        }
+        nextReady = false;
+        nextIndex = -1;
     }
 
     @SuppressWarnings("deprecation")
@@ -630,6 +716,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         disconnect();
         stopPlayer();
+        releaseNext();
         super.onDestroy();
     }
 }
