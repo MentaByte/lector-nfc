@@ -11,7 +11,7 @@ o efectos físicos en otras placas (por ESP-NOW).
 - [x] Envío del UID al teléfono por Bluetooth LE (probado con nRF Connect)
 - [x] Retroalimentación por vibración según la respuesta del teléfono
 - [ ] Diseño de PCB de 2 capas (EasyEDA)
-- [ ] App Android (APK propia, sin Google Play)
+- [ ] App Android (APK propia, sin Google Play) — versión de prueba en `app-android/`
 - [ ] Placas de efecto por ESP-NOW
 - [ ] Seguridad: firma HMAC en tags, ESP-NOW cifrado, BLE con emparejamiento
 - [ ] LED RGB, botones y medición de batería
@@ -23,6 +23,7 @@ o efectos físicos en otras placas (por ESP-NOW).
 | `firmware/` | Sketches de Arduino, una carpeta por versión |
 | `hardware/` | Conexiones, lista de materiales y diseño de PCB |
 | `docs/` | Protocolo Bluetooth, decisiones y notas del proyecto |
+| `app-android/` | App Android de prueba (se compila sola en GitHub Actions) |
 
 ## Versiones del firmware
 
