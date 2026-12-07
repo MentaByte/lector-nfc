@@ -3,8 +3,9 @@
 App mínima (Java, sin dependencias) para probar el lector:
 
 - Se conecta por Bluetooth LE a `LectorM` y se reconecta sola si se pierde la conexión.
-- Cada tag dispara una acción multimedia sobre la app de música activa (Spotify, YouTube Music…).
-- Responde al lector: `1` acción ejecutada (vibración corta) o `2` tag desconocido (dos cortas).
+- Reproduce canciones del teléfono con su propio reproductor (se eligen una vez y quedan guardadas).
+- Cada tag controla el reproductor: play, pausa o siguiente. Al terminar una canción pasa a la siguiente.
+- Responde al lector: `1` acción ejecutada (vibración corta) o `2` tag desconocido o sin canciones (dos cortas).
 
 | Tag | Acción |
 |---|---|

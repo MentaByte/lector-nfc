@@ -17,18 +17,22 @@ import android.bluetooth.le.ScanCallback;
 import android.bluetooth.le.ScanFilter;
 import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.media.AudioManager;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelUuid;
-import android.os.SystemClock;
+import android.provider.OpenableColumns;
 import android.view.Gravity;
-import android.view.KeyEvent;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -37,7 +41,9 @@ import android.widget.TextView;
 
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -47,7 +53,8 @@ import java.util.UUID;
 /**
  * App de prueba del Lector Mágico.
  * - Se conecta por Bluetooth LE al lector "LectorM".
- * - Cada tag dispara una acción multimedia (play, pausa, siguiente) sobre la app de música activa.
+ * - Reproduce canciones elegidas del teléfono con su propio reproductor.
+ * - Cada tag controla el reproductor: play, pausa o siguiente.
  * - Responde al lector: 1 = acción ejecutada (vibración corta), 2 = tag desconocido (dos cortas).
  */
 @SuppressLint("MissingPermission")
@@ -71,6 +78,9 @@ public class MainActivity extends Activity {
     }
 
     static final int REQ_PERMS = 1;
+    static final int REQ_PICK_SONGS = 2;
+    static final String PREFS = "lector";
+    static final String PREF_SONGS = "songs";
     static final long SCAN_TIMEOUT_MS = 15000;
     static final long RECONNECT_DELAY_MS = 1500;
 
@@ -79,7 +89,13 @@ public class MainActivity extends Activity {
     private BluetoothLeScanner scanner;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic cmdChar;
-    private AudioManager audio;
+
+    // Reproductor
+    private final List<Uri> songs = new ArrayList<>();
+    private final List<String> songNames = new ArrayList<>();
+    private int current = 0;
+    private MediaPlayer player;
+    private TextView nowPlayingView, songsView;
 
     private boolean scanning = false;
     private boolean wantConnection = false;
@@ -99,7 +115,6 @@ public class MainActivity extends Activity {
 
         BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
         adapter = bm != null ? bm.getAdapter() : null;
-        audio = (AudioManager) getSystemService(AUDIO_SERVICE);
 
         int pad = dp(20);
         LinearLayout root = new LinearLayout(this);
@@ -132,16 +147,28 @@ public class MainActivity extends Activity {
 
         lastTagView = text("—", 34, true);
         lastTagView.setGravity(Gravity.CENTER);
-        lastTagView.setPadding(0, dp(24), 0, dp(24));
+        lastTagView.setPadding(0, dp(20), 0, dp(4));
         root.addView(lastTagView);
 
-        StringBuilder map = new StringBuilder("Tags configurados:\n");
+        nowPlayingView = text("", 15, false);
+        nowPlayingView.setGravity(Gravity.CENTER);
+        nowPlayingView.setPadding(0, 0, 0, dp(16));
+        root.addView(nowPlayingView);
+
+        Button pickBtn = new Button(this);
+        pickBtn.setText("Elegir canciones");
+        pickBtn.setOnClickListener(v -> pickSongs());
+        root.addView(pickBtn);
+
+        songsView = text("", 13, false);
+        songsView.setPadding(0, dp(4), 0, dp(8));
+        root.addView(songsView);
+
+        StringBuilder map = new StringBuilder("Tags:\n");
         for (Map.Entry<String, String> e : TAGS.entrySet()) {
             map.append("  ").append(e.getKey()).append("  →  ").append(e.getValue()).append('\n');
         }
-        map.append("\nAbre primero tu app de música (Spotify, YouTube Music…) y reproduce algo una vez, "
-                + "para que reciba las órdenes.");
-        TextView mapView = text(map.toString(), 14, false);
+        TextView mapView = text(map.toString().trim(), 13, false);
         mapView.setTypeface(Typeface.MONOSPACE);
         root.addView(mapView);
 
@@ -161,6 +188,9 @@ public class MainActivity extends Activity {
             setStatus("Este teléfono no tiene Bluetooth LE");
             connectBtn.setEnabled(false);
         }
+
+        loadSongs();
+        refreshSongs();
     }
 
     private TextView text(String s, int sp, boolean bold) {
@@ -407,29 +437,180 @@ public class MainActivity extends Activity {
             sendCmd(CMD_UNKNOWN);
             return;
         }
+        if (songs.isEmpty()) {
+            lastTagView.setText("Sin canciones");
+            log(uid + " → " + action + ", pero no hay canciones elegidas");
+            sendCmd(CMD_UNKNOWN);
+            return;
+        }
+        boolean ok;
         switch (action) {
             case PLAY:
-                mediaKey(KeyEvent.KEYCODE_MEDIA_PLAY);
+                ok = play();
                 lastTagView.setText("▶  PLAY");
                 break;
             case PAUSE:
-                mediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE);
+                ok = pause();
                 lastTagView.setText("❚❚  PAUSA");
                 break;
             case NEXT:
-                mediaKey(KeyEvent.KEYCODE_MEDIA_NEXT);
+                ok = next();
                 lastTagView.setText("▶▶  SIGUIENTE");
                 break;
+            default:
+                ok = false;
         }
-        log(uid + " → " + action);
-        sendCmd(CMD_OK);
+        log(uid + " → " + action + (ok ? "" : " (falló)"));
+        sendCmd(ok ? CMD_OK : CMD_UNKNOWN);
     }
 
-    private void mediaKey(int code) {
-        if (audio == null) return;
-        long t = SystemClock.uptimeMillis();
-        audio.dispatchMediaKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0));
-        audio.dispatchMediaKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0));
+    // =========================================================
+    // Reproductor interno
+    // =========================================================
+    private void pickSongs() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("audio/*");
+        i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        startActivityForResult(i, REQ_PICK_SONGS);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_PICK_SONGS || resultCode != RESULT_OK || data == null) return;
+
+        List<Uri> picked = new ArrayList<>();
+        if (data.getClipData() != null) {
+            for (int k = 0; k < data.getClipData().getItemCount(); k++) {
+                picked.add(data.getClipData().getItemAt(k).getUri());
+            }
+        } else if (data.getData() != null) {
+            picked.add(data.getData());
+        }
+        if (picked.isEmpty()) return;
+
+        stopPlayer();
+        songs.clear();
+        songNames.clear();
+        for (Uri u : picked) {
+            try {
+                getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException ignored) {
+            }
+            songs.add(u);
+            songNames.add(displayName(u));
+        }
+        current = 0;
+        saveSongs();
+        refreshSongs();
+        log(songs.size() + " canción(es) cargada(s)");
+    }
+
+    private String displayName(Uri u) {
+        try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                String n = c.getString(0);
+                if (n != null) return n.replaceFirst("\\.[^.]+$", "");
+            }
+        } catch (Exception ignored) {
+        }
+        return u.getLastPathSegment();
+    }
+
+    private void saveSongs() {
+        StringBuilder sb = new StringBuilder();
+        for (Uri u : songs) sb.append(u.toString()).append('\n');
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_SONGS, sb.toString()).apply();
+    }
+
+    private void loadSongs() {
+        SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String saved = p.getString(PREF_SONGS, "");
+        songs.clear();
+        songNames.clear();
+        for (String line : saved.split("\n")) {
+            if (line.trim().isEmpty()) continue;
+            Uri u = Uri.parse(line.trim());
+            songs.add(u);
+            songNames.add(displayName(u));
+        }
+    }
+
+    private void refreshSongs() {
+        ui.post(() -> {
+            if (songs.isEmpty()) {
+                songsView.setText("No hay canciones. Toca \"Elegir canciones\".");
+                nowPlayingView.setText("");
+                return;
+            }
+            StringBuilder sb = new StringBuilder();
+            for (int k = 0; k < songNames.size(); k++) {
+                sb.append(k == current ? "▶ " : "   ").append(k + 1).append(". ").append(songNames.get(k)).append('\n');
+            }
+            songsView.setText(sb.toString().trim());
+            String state = player != null && player.isPlaying() ? "Sonando: " : "Lista: ";
+            nowPlayingView.setText(state + songNames.get(current));
+        });
+    }
+
+    /** Prepara la canción actual. Devuelve false si no se pudo abrir. */
+    private boolean load(int index) {
+        stopPlayer();
+        current = ((index % songs.size()) + songs.size()) % songs.size();
+        try {
+            MediaPlayer mp = new MediaPlayer();
+            mp.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build());
+            mp.setDataSource(this, songs.get(current));
+            mp.prepare();
+            mp.setOnCompletionListener(m -> {
+                log("Terminó: " + songNames.get(current));
+                if (load(current + 1)) {
+                    player.start();
+                }
+                refreshSongs();
+            });
+            player = mp;
+            return true;
+        } catch (Exception e) {
+            log("No pude abrir " + songNames.get(current) + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean play() {
+        if (player == null && !load(current)) return false;
+        if (!player.isPlaying()) player.start();
+        refreshSongs();
+        return true;
+    }
+
+    private boolean pause() {
+        if (player != null && player.isPlaying()) player.pause();
+        refreshSongs();
+        return true;
+    }
+
+    private boolean next() {
+        if (!load(current + 1)) return false;
+        player.start();
+        refreshSongs();
+        return true;
+    }
+
+    private void stopPlayer() {
+        if (player != null) {
+            try {
+                player.stop();
+            } catch (Exception ignored) {
+            }
+            player.release();
+            player = null;
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -448,6 +629,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         disconnect();
+        stopPlayer();
         super.onDestroy();
     }
 }
