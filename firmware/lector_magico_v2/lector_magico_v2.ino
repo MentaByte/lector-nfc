@@ -1,10 +1,10 @@
 /*
-  Lector Magico - Prototipo 1, version 2.1
+  Lector Magico - Prototipo 1, version 2.2
   XIAO ESP32-C3 + PN5180 + motor de vibracion + Bluetooth LE
 
   Novedad v2: lee tags ISO 15693 (ICODE SLIX) y tambien ISO 14443A
   (MIFARE, NTAG, la mayoria de anillos y stickers NFC).
-  v2.1: respuesta mas rapida (sin pausa entre busquedas e intervalo BLE corto).
+  v2.2: prioriza la bateria (busqueda cada 100 ms, CPU a 80 MHz, intervalo BLE por defecto).
 
   Que hace:
   - Alterna la busqueda entre ISO 15693 e ISO 14443A.
@@ -52,7 +52,7 @@
 #define CMD_UUID     "8f3e0003-6b2a-4c1d-9e5f-2a7b3c4d5e01"
 
 // ---------- Ajustes de lectura ----------
-#define POLL_INTERVAL_MS  0     // pausa entre ciclos de busqueda (0 = lo mas rapido)
+#define POLL_INTERVAL_MS  100   // pausa entre busquedas: mas alto = menos consumo, respuesta algo mas lenta
 #define TAG_GONE_MS       800   // tiempo sin verlo para considerar que el tag se alejo
 // Buscar solo el tipo de tag que usas hace cada ciclo casi el doble de rapido.
 // Con los tags actuales (ISO 14443A) puedes poner READ_15693 en false.
@@ -116,8 +116,6 @@ class ServerCB : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer* s, NimBLEConnInfo& info) override {
     bleConnected = true;
     pendingVibe = V_CONNECT;
-    // Intervalo de conexion corto: 7.5-15 ms (unidades de 1.25 ms), sin latencia, timeout 2 s
-    s->updateConnParams(info.getConnHandle(), 6, 12, 0, 200);
     Serial.println("BLE: telefono conectado");
   }
   void onDisconnect(NimBLEServer* s, NimBLEConnInfo& info, int reason) override {
@@ -212,9 +210,10 @@ uint32_t lastSeen = 0;
 uint32_t lastPoll = 0;
 
 void setup() {
+  setCpuFrequencyMhz(80);   // ahorro de bateria: 80 MHz sobra para leer tags y BLE
   Serial.begin(115200);
   delay(500);
-  Serial.println("\n=== Lector Magico v2.1 (ISO 15693 + ISO 14443A) ===");
+  Serial.println("\n=== Lector Magico v2.2 (ISO 15693 + ISO 14443A) ===");
 
   pinMode(PIN_VIBE, OUTPUT);
   digitalWrite(PIN_VIBE, LOW);

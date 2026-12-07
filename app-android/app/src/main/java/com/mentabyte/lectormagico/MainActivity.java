@@ -352,8 +352,6 @@ public class MainActivity extends Activity {
         public void onConnectionStateChange(BluetoothGatt g, int status, int newState) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
                 log("Conectado, buscando servicios…");
-                // Intervalo de conexión corto (7.5–15 ms): respuesta más rápida al lector
-                g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
                 ui.post(g::discoverServices);
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 g.close();

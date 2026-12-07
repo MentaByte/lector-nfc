@@ -30,7 +30,7 @@ o efectos físicos en otras placas (por ESP-NOW).
 | Versión | Qué hace |
 |---|---|
 | v1 | Lee solo ISO 15693, BLE y vibración |
-| v2 | **Versión actual (2.1).** Lee ISO 15693 e ISO 14443A; respuesta rápida |
+| v2 | **Versión actual (2.2).** Lee ISO 15693 e ISO 14443A; ajustada para ahorrar batería |
 | v3 | v2 + destellos de diagnóstico con el LED del módulo de vibración (en pausa) |
 
 ## Cómo compilar
