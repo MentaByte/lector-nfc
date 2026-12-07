@@ -1,5 +1,5 @@
 /*
-  Lector Magico - Prototipo 1, version 2.3
+  Lector Magico - Prototipo 1, version 2.4
   XIAO ESP32-C3 + PN5180 + motor de vibracion + Bluetooth LE
 
   Novedad v2: lee tags ISO 15693 (ICODE SLIX) y tambien ISO 14443A
@@ -8,6 +8,7 @@
   v2.3: boton en D7. Al pulsarlo envia "BTN1" por la caracteristica TAG, como si fuera un tag;
         la app decide la accion (play/pausa) y responde con la vibracion de siempre.
         Conexion: un lado del boton a D7 y el otro a GND (usa la resistencia interna, sin externas).
+  v2.4: el boton se lee por interrupcion para no perder pulsaciones mientras se buscan tags.
 
   Que hace:
   - Alterna la busqueda entre ISO 15693 e ISO 14443A.
@@ -56,7 +57,8 @@
 #define CMD_UUID     "8f3e0003-6b2a-4c1d-9e5f-2a7b3c4d5e01"
 
 // ---------- Ajustes de lectura ----------
-#define BTN_DEBOUNCE_MS   40    // tiempo para filtrar rebotes del boton
+#define BTN_DEBOUNCE_MS   30    // el boton debe estar suelto al menos este tiempo antes de una presion
+#define BTN_LOCKOUT_MS    200   // ignora presiones repetidas dentro de este tiempo
 #define POLL_INTERVAL_MS  100   // pausa entre busquedas: mas alto = menos consumo, respuesta algo mas lenta
 #define TAG_GONE_MS       800   // tiempo sin verlo para considerar que el tag se alejo
 // Buscar solo el tipo de tag que usas hace cada ciclo casi el doble de rapido.
@@ -209,10 +211,23 @@ String pollISO14443() {
   return "";
 }
 
-// ---------- Boton ----------
-bool btnStable = HIGH;        // HIGH = suelto (pull-up interno)
-bool btnLastRead = HIGH;
-uint32_t btnChangedAt = 0;
+// ---------- Boton (por interrupcion: no se pierden pulsaciones aunque el lector este ocupado) ----------
+volatile bool btnPressed = false;     // lo marca la interrupcion; se atiende en loop()
+volatile uint32_t btnLastPress = 0;
+volatile uint32_t btnLastRelease = 0;
+
+void IRAM_ATTR onButtonChange() {
+  uint32_t now = millis();
+  if (digitalRead(PIN_BTN1) == LOW) {
+    // Presion valida: el boton estaba suelto y estable, y no hubo otra presion muy reciente
+    if (now - btnLastRelease >= BTN_DEBOUNCE_MS && now - btnLastPress >= BTN_LOCKOUT_MS) {
+      btnPressed = true;
+      btnLastPress = now;
+    }
+  } else {
+    btnLastRelease = now;   // los rebotes al soltar quedan filtrados por este tiempo
+  }
+}
 
 // Envia un evento al telefono por la misma via que los tags.
 void sendEvent(const char* id) {
@@ -226,14 +241,9 @@ void sendEvent(const char* id) {
 }
 
 void checkButton() {
-  bool r = digitalRead(PIN_BTN1);
-  if (r != btnLastRead) {
-    btnLastRead = r;
-    btnChangedAt = millis();
-  }
-  if (millis() - btnChangedAt >= BTN_DEBOUNCE_MS && r != btnStable) {
-    btnStable = r;
-    if (btnStable == LOW) sendEvent("BTN1");   // se dispara al presionar
+  if (btnPressed) {
+    btnPressed = false;
+    sendEvent("BTN1");
   }
 }
 
@@ -246,11 +256,12 @@ void setup() {
   setCpuFrequencyMhz(80);   // ahorro de bateria: 80 MHz sobra para leer tags y BLE
   Serial.begin(115200);
   delay(500);
-  Serial.println("\n=== Lector Magico v2.3 (ISO 15693 + ISO 14443A) ===");
+  Serial.println("\n=== Lector Magico v2.4 (ISO 15693 + ISO 14443A) ===");
 
   pinMode(PIN_VIBE, OUTPUT);
   digitalWrite(PIN_VIBE, LOW);
   pinMode(PIN_BTN1, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(PIN_BTN1), onButtonChange, CHANGE);
 
   setupNFC();
   setupBLE();
