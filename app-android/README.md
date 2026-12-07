@@ -12,6 +12,7 @@ App mínima (Java, sin dependencias) para probar el lector:
 | 2BC68D5D | Play |
 | 0BD8715D | Pausa |
 | 0BD8725D | Siguiente |
+| 802FC85C | Play / pausa (alterna según el estado) |
 
 Los tags se cambian en `MainActivity.java`, en el bloque `TAGS`.
 

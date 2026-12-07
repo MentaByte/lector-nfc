@@ -69,12 +69,13 @@ public class MainActivity extends Activity {
     static final byte CMD_OK = 1, CMD_UNKNOWN = 2, CMD_TEST = 3;
 
     // ---- Tags y sus acciones ----
-    static final String PLAY = "PLAY", PAUSE = "PAUSA", NEXT = "SIGUIENTE";
+    static final String PLAY = "PLAY", PAUSE = "PAUSA", NEXT = "SIGUIENTE", TOGGLE = "PLAY/PAUSA";
     static final Map<String, String> TAGS = new LinkedHashMap<>();
     static {
         TAGS.put("2BC68D5D", PLAY);
         TAGS.put("0BD8715D", PAUSE);
         TAGS.put("0BD8725D", NEXT);
+        TAGS.put("802FC85C", TOGGLE);
     }
 
     static final int REQ_PERMS = 1;
@@ -461,6 +462,18 @@ public class MainActivity extends Activity {
             case NEXT:
                 ok = next();
                 lastTagView.setText("▶▶  SIGUIENTE");
+                break;
+            case TOGGLE:
+                // Alterna según el estado actual: si suena, pausa; si no, reproduce
+                if (player != null && player.isPlaying()) {
+                    ok = pause();
+                    lastTagView.setText("❚❚  PAUSA");
+                    action = TOGGLE + " → pausa";
+                } else {
+                    ok = play();
+                    lastTagView.setText("▶  PLAY");
+                    action = TOGGLE + " → play";
+                }
                 break;
             default:
                 ok = false;
