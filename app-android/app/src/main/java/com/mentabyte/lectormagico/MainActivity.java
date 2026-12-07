@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
     static {
         TAGS.put("2BC68D5D", PLAY);
         TAGS.put("0BD8715D", PAUSE);
-        TAGS.put("0BD8275D", NEXT);
+        TAGS.put("0BD8725D", NEXT);
     }
 
     static final int REQ_PERMS = 1;
