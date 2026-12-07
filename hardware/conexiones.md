@@ -12,8 +12,8 @@ Todos los pines con el mismo nombre de red van conectados entre sí.
 | D3 | PN_NSS | |
 | D4 | VIBE | |
 | D5 | LED | Opcional: LED WS2812 |
-| D6 | BTN1 | Opcional: botón a GND |
-| D7 | BTN2 | Opcional: botón a GND |
+| D6 | BTN2 | Opcional: botón a GND |
+| D7 | BTN1 | Botón play/pausa: a GND |
 | D8 | SPI_SCK | Pin de arranque: sin pull-down |
 | D9 | SPI_MISO | Pin de arranque: sin pull-down |
 | D10 | SPI_MOSI | |
@@ -86,5 +86,5 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 | Ref | Conexión |
 |---|---|
 | J4 LED WS2812 | +3V3, LED, GND |
-| SW2 botón | BTN1 → GND |
-| SW3 botón | BTN2 → GND |
+| SW2 botón | BTN1 (D7) → GND |
+| SW3 botón | BTN2 (D6) → GND |

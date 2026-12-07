@@ -13,6 +13,7 @@ App mínima (Java, sin dependencias) para probar el lector:
 | 0BD8715D | Pausa |
 | 0BD8725D | Siguiente |
 | 802FC85C | Play / pausa (alterna según el estado) |
+| BTN1 (botón del lector, D7) | Play / pausa |
 
 Los tags se cambian en `MainActivity.java`, en el bloque `TAGS`.
 

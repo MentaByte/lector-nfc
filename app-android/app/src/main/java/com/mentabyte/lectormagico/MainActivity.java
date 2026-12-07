@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
         TAGS.put("0BD8715D", PAUSE);
         TAGS.put("0BD8725D", NEXT);
         TAGS.put("802FC85C", TOGGLE);
+        TAGS.put("BTN1", TOGGLE);      // botón del lector
     }
 
     static final int REQ_PERMS = 1;

@@ -14,6 +14,10 @@ Texto con el UID del tag en hexadecimal:
 - ISO 15693: 16 caracteres (8 bytes), ej. `E004010012345678`
 - ISO 14443A: 8 o 14 caracteres (4 o 7 bytes), ej. `04A1B2C3D4E5F6`
 
+Además de UIDs, el lector envía eventos con el mismo formato de texto:
+
+- `BTN1`: botón en D7 presionado.
+
 Se envía una sola vez cuando el tag aparece. Se puede repetir cuando el tag se aleja más de 800 ms.
 
 ## CMD (teléfono → lector)

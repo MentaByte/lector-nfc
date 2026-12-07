@@ -1,10 +1,13 @@
 /*
-  Lector Magico - Prototipo 1, version 2.2
+  Lector Magico - Prototipo 1, version 2.3
   XIAO ESP32-C3 + PN5180 + motor de vibracion + Bluetooth LE
 
   Novedad v2: lee tags ISO 15693 (ICODE SLIX) y tambien ISO 14443A
   (MIFARE, NTAG, la mayoria de anillos y stickers NFC).
   v2.2: prioriza la bateria (busqueda cada 100 ms, CPU a 80 MHz, intervalo BLE por defecto).
+  v2.3: boton en D7. Al pulsarlo envia "BTN1" por la caracteristica TAG, como si fuera un tag;
+        la app decide la accion (play/pausa) y responde con la vibracion de siempre.
+        Conexion: un lado del boton a D7 y el otro a GND (usa la resistencia interna, sin externas).
 
   Que hace:
   - Alterna la busqueda entre ISO 15693 e ISO 14443A.
@@ -44,6 +47,7 @@
 #define PIN_BUSY  4   // D2
 #define PIN_RST   3   // D1
 #define PIN_VIBE  6   // D4 -> senal del modulo de vibracion
+#define PIN_BTN1  20  // D7 -> boton a GND
 
 // ---------- Bluetooth ----------
 #define DEVICE_NAME  "LectorM"
@@ -52,6 +56,7 @@
 #define CMD_UUID     "8f3e0003-6b2a-4c1d-9e5f-2a7b3c4d5e01"
 
 // ---------- Ajustes de lectura ----------
+#define BTN_DEBOUNCE_MS   40    // tiempo para filtrar rebotes del boton
 #define POLL_INTERVAL_MS  100   // pausa entre busquedas: mas alto = menos consumo, respuesta algo mas lenta
 #define TAG_GONE_MS       800   // tiempo sin verlo para considerar que el tag se alejo
 // Buscar solo el tipo de tag que usas hace cada ciclo casi el doble de rapido.
@@ -204,6 +209,34 @@ String pollISO14443() {
   return "";
 }
 
+// ---------- Boton ----------
+bool btnStable = HIGH;        // HIGH = suelto (pull-up interno)
+bool btnLastRead = HIGH;
+uint32_t btnChangedAt = 0;
+
+// Envia un evento al telefono por la misma via que los tags.
+void sendEvent(const char* id) {
+  Serial.printf("Evento: %s\n", id);
+  if (bleConnected && tagChar) {
+    tagChar->setValue(id);
+    tagChar->notify();
+  } else {
+    requestVibe(V_NOCONN);
+  }
+}
+
+void checkButton() {
+  bool r = digitalRead(PIN_BTN1);
+  if (r != btnLastRead) {
+    btnLastRead = r;
+    btnChangedAt = millis();
+  }
+  if (millis() - btnChangedAt >= BTN_DEBOUNCE_MS && r != btnStable) {
+    btnStable = r;
+    if (btnStable == LOW) sendEvent("BTN1");   // se dispara al presionar
+  }
+}
+
 // ---------- Programa principal ----------
 String lastUid = "";
 uint32_t lastSeen = 0;
@@ -213,10 +246,11 @@ void setup() {
   setCpuFrequencyMhz(80);   // ahorro de bateria: 80 MHz sobra para leer tags y BLE
   Serial.begin(115200);
   delay(500);
-  Serial.println("\n=== Lector Magico v2.2 (ISO 15693 + ISO 14443A) ===");
+  Serial.println("\n=== Lector Magico v2.3 (ISO 15693 + ISO 14443A) ===");
 
   pinMode(PIN_VIBE, OUTPUT);
   digitalWrite(PIN_VIBE, LOW);
+  pinMode(PIN_BTN1, INPUT_PULLUP);
 
   setupNFC();
   setupBLE();
@@ -230,6 +264,7 @@ void loop() {
     requestVibe(req);
   }
   updateVibe();
+  checkButton();
 
   if (lastUid.length() && millis() - lastSeen > TAG_GONE_MS) {
     Serial.println("Tag retirado: " + lastUid);
@@ -246,6 +281,7 @@ void loop() {
     tipo = "ISO15693";
   }
   updateVibe();
+  checkButton();
   if (hex.length() == 0 && READ_14443) {
     hex = pollISO14443();
     tipo = "ISO14443A";

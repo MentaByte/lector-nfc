@@ -44,7 +44,7 @@ COMPONENTES Y HUELLAS
   1 +5V, 2 +3.3V, 3 RST, 4 NSS, 5 MOSI, 6 MISO, 7 SCK, 8 BUSY, 9 GND, 10 GPIO, 11 IRQ, 12 AUX, 13 REQ.
 - J3: header 1x3, paso 2.54 mm, para el módulo de vibración (VCC, GND, IN).
 - J4 (opcional): header 1x3 para LED WS2812 (VCC, DATA, GND).
-- SW2, SW3 (opcionales): pulsadores táctiles 6x6 mm.
+- SW2: pulsador táctil 6x6 mm (play/pausa). SW3 (opcional): pulsador táctil 6x6 mm.
 - Pasivos 0805:
   R1 10k, R2 470k, R3 470k,
   C2 100nF, C3 10µF, C4 100nF, C5 10µF,
@@ -65,8 +65,8 @@ NETLIST
 - PN_NSS: U1 D3, J2 pin 4, R1 (pull-up a +3V3)
 - VIBE: U1 D4, J3 IN
 - LED: U1 D5, J4 DATA
-- BTN1: U1 D6, SW2 (a GND)
-- BTN2: U1 D7, SW3 (a GND)
+- BTN1: U1 D7, SW2 (a GND)   (play/pausa)
+- BTN2: U1 D6, SW3 (a GND)
 - SPI_SCK: U1 D8, J2 pin 7
 - SPI_MISO: U1 D9, J2 pin 6
 - SPI_MOSI: U1 D10, J2 pin 5
