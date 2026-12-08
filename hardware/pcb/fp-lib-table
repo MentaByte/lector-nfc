@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "lector_magico")(type "KiCad")(uri "${KIPRJMOD}/lector_magico.pretty")(options "")(descr "Huellas de los modulos del lector"))
+)

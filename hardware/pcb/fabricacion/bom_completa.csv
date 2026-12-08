@@ -1,0 +1,21 @@
+Referencia,Valor,Descripcion,Huella,LCSC,Montaje
+U1,XIAO ESP32-C3,Seeed Studio XIAO ESP32-C3 (pines castellados),lector_magico:XIAO_ESP32C3_SMD,,A mano
+U3,TP4056 USB-C,"Modulo cargador TP4056 + proteccion DW01, USB-C (15 x 19.5 mm)",lector_magico:TP4056_USBC_MINI,,A mano
+U2,Boost 5V,Modulo elevador Multi-function Mini Boost configurado en 5 V (pads A y B abiertos),lector_magico:BOOST_MINI_5V,,A mano
+J1,BATERIA,"Conector JST-PH 2.0 mm, 2 pines, vertical (bateria LiPo 1000-1100 mAh)",Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,,A mano
+SW1,SK12D07VG4,Interruptor deslizante SPDT lateral THT (SHOU HAN SK12D07VG4); solo maneja la compuerta de Q1,Button_Switch_THT:SW_Slide_SPDT_Angled_CK_OS102011MA1Q,C393937,JLCPCB (opcional) o a mano
+Q1,AO3401A,"MOSFET canal P 30 V 4 A, SOT-23 (interruptor de encendido)",Package_TO_SOT_SMD:SOT-23,C15127,JLCPCB (opcional) o a mano
+R4,100k,Resistencia 100 kOhm 0805 (mantiene Q1 apagado),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C149504,JLCPCB (opcional) o a mano
+D1,B5819W,"Diodo Schottky 40 V 1 A, SOD-123",Diode_SMD:D_SOD-123,C8598,JLCPCB (opcional) o a mano
+J2,PN5180,"Header hembra 1x13, 2.54 mm, para el modulo PN5180",Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical,,A mano
+J3,VIBRACION,"Modulo de vibracion 24x24 mm montado plano con header 1x4 (GND, LED, MOT, VCC)",lector_magico:VIBRACION_MODULO,,A mano
+J5,BOTONES,"Header 1x3, 2.54 mm, botones de la caja (PLAY a GND, BTN2 a GND)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,A mano
+R1,10k,Resistencia 10 kOhm 0805 (pull-up de NSS),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C17414,JLCPCB (opcional) o a mano
+R2,470k,Resistencia 470 kOhm 0805 (divisor de bateria),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C17709,JLCPCB (opcional) o a mano
+R3,470k,Resistencia 470 kOhm 0805 (divisor de bateria),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C17709,JLCPCB (opcional) o a mano
+C1,100uF 10V,"Condensador electrolitico 100 uF 10 V, 5x5.4 mm (picos del PN5180)",Capacitor_SMD:CP_Elec_5x5.4,,A mano
+C2,100nF,Condensador 100 nF 0805,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C49678,JLCPCB (opcional) o a mano
+C3,10uF,Condensador 10 uF 0805 (desacople 3V3),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C15850,JLCPCB (opcional) o a mano
+C4,100nF,Condensador 100 nF 0805 (filtro de VBAT_SENSE),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C49678,JLCPCB (opcional) o a mano
+C5,10uF,Condensador 10 uF 0805 (entrada del elevador),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C15850,JLCPCB (opcional) o a mano
+H1-H3,M2,Agujero de montaje 2.2 mm (3),MountingHole_2.2mm_M2,,-

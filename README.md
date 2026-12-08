@@ -12,18 +12,19 @@ o efectos físicos en otras placas (por ESP-NOW).
 - [x] Envío del UID al teléfono por Bluetooth LE y vibración de confirmación según la respuesta
 - [x] Botón de play/pausa en D7 (por interrupción)
 - [x] App Android de prueba (APK propia, sin Google Play) con reproductor interno
-- [ ] **PCB de 2 capas (EasyEDA)**: especificación lista en `hardware/pcb-prompt.md`, falta diseñarla
-- [ ] Diodo Schottky entre el elevador y el pin 5V de la XIAO (para usar el monitor serie con el lector encendido)
+- [x] **PCB de 2 capas diseñada** (38 × 58 mm): proyecto para EasyEDA Pro y Gerbers para JLCPCB en `hardware/pcb/`
+- [ ] Fabricar la PCB (antes: imprimirla 1:1 y comprobar los módulos encima)
+- [x] Diodo Schottky entre el elevador y el pin 5V de la XIAO (D1, en la PCB)
 - [ ] Medición de batería y aviso de batería baja (el divisor ya está en el diseño de la PCB, en D0)
 - [ ] Placas de efecto por ESP-NOW
 - [ ] Seguridad: firma HMAC en tags, ESP-NOW cifrado, BLE con emparejamiento
-- [ ] LED RGB (D5)
 
-## Para diseñar la PCB
+## PCB
 
-Todo lo necesario está en **`hardware/pcb-prompt.md`**: arquitectura de alimentación, componentes,
-netlist completo, reglas de diseño y medidas pendientes. Es autocontenido y se puede pegar tal cual
-en otra sesión o herramienta. El cableado actual del prototipo está en `hardware/conexiones.md`.
+La PCB v1 está en **`hardware/pcb/`** (ver su `README.md`): proyecto KiCad que se importa en
+EasyEDA Pro, Gerbers listos para JLCPCB, BOM, esquemático en PDF e instrucciones de armado.
+La especificación está en `hardware/pcb-prompt.md` y las medidas de los módulos en
+`hardware/medidas-modulos.md`. El cableado del prototipo está en `hardware/conexiones.md`.
 
 ## Estructura
 
@@ -64,6 +65,6 @@ teléfono y responde al lector para la vibración de confirmación.
    - **PN5180-Library**, fork de tueddy: https://github.com/tueddy/PN5180-Library (instalar como .ZIP).
      No tener instalada a la vez la versión de ATrappmann.
 3. Si falla la carga: mantener **BOOT**, pulsar **RESET**, soltar **BOOT** y volver a subir.
-4. Mientras no esté el diodo Schottky, **apagar el interruptor antes de conectar el USB de la XIAO**.
+4. En el prototipo (sin el diodo Schottky de la PCB), **apagar el interruptor antes de conectar el USB de la XIAO**.
 
 Ver `hardware/conexiones.md` para el cableado y `docs/protocolo-ble.md` para el protocolo con el teléfono.
