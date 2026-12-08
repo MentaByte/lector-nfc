@@ -95,8 +95,8 @@ def construir(proj):
     ds = board.GetDesignSettings()
     ds.SetCopperLayerCount(2)
     ds.m_TrackMinWidth = mm(0.2)
-    ds.m_ViasMinSize = mm(0.5)
-    ds.m_MinThroughDrill = mm(0.3)
+    ds.m_ViasMinSize = mm(0.9)
+    ds.m_MinThroughDrill = mm(0.5)
     ds.m_CopperEdgeClearance = mm(0.3)
     ds.m_MinClearance = mm(0.2)
     board.SetBoardThickness = mm(1.6)
@@ -167,8 +167,6 @@ def serigrafia(board):
     silk(board, "BAT", 32.4, 28.4, 0.8)
     for k, nm in enumerate(["GND", "LED", "MOT", "VCC"]):
         silk(board, nm, 7.0 + 2.54 * k, 30.25, 0.8)
-    for k, nm in enumerate(["VCC", "DAT", "GND"]):
-        silk(board, nm, 18.4 + 2.54 * k, 30.25, 0.8)
     silk(board, "PLAY", 9.95, 29.2, 0.8, bold=True)
     silk(board, "BTN2", 19.65, 29.2, 0.8, bold=True)
     # Capa inferior

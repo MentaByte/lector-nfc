@@ -12,7 +12,7 @@ La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño t
 - **U2** elevador: 4 pads (IN+, IN−, OUT+, OUT−) con medidas tomadas del módulo real.
 - **J1** JST-PH 2.0, 2 pines, con + y − marcados en serigrafía.
 - **SW1** interruptor deslizante lateral, en el borde.
-- **J3** header 1x4 para el módulo de vibración (GND, LED, MOT, VCC). **J4** header 1x3 para LED WS2812 (opcional).
+- **J3** header 1x4 para el módulo de vibración (GND, LED, MOT, VCC).
 - **SW2, SW3** pulsadores 6x6 mm (opcionales).
 - Pasivos 0805 (ver `conexiones.md`).
 

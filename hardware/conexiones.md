@@ -11,7 +11,7 @@ Todos los pines con el mismo nombre de red van conectados entre sí.
 | D2 | PN_BUSY | |
 | D3 | PN_NSS | |
 | D4 | VIBE | Pin MOT del módulo de vibración |
-| D5 | LED | Opcional: LED WS2812 |
+| D5 | — | Libre (sin LED WS2812) |
 | D6 | BTN2 | Opcional: botón a GND |
 | D7 | BTN1 | Botón play/pausa: a GND |
 | D8 | SPI_SCK | Pin de arranque: sin pull-down |
@@ -86,6 +86,5 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 | Ref | Conexión |
 |---|---|
 | J3 vibración (1x4) | GND, LED (sin conectar), MOT = VIBE, VCC = +3V3 |
-| J4 LED WS2812 | +3V3, LED, GND |
 | SW2 botón | BTN1 (D7) → GND |
 | SW3 botón | BTN2 (D6) → GND |

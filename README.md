@@ -18,7 +18,6 @@ o efectos físicos en otras placas (por ESP-NOW).
 - [ ] Medición de batería y aviso de batería baja (el divisor ya está en el diseño de la PCB, en D0)
 - [ ] Placas de efecto por ESP-NOW
 - [ ] Seguridad: firma HMAC en tags, ESP-NOW cifrado, BLE con emparejamiento
-- [ ] LED RGB (D5)
 
 ## PCB
 

@@ -21,7 +21,6 @@ Lista completa con referencias y códigos LCSC: `pcb/fabricacion/bom_completa.cs
 | 1 | Conector JST-PH 2.0, 2 pines, vertical (B2B-PH-K) |
 | 1 | Header hembra 1x13, 2.54 mm |
 | 1 | Header 1x4, 2.54 mm (vibración) |
-| 1 | Header 1x3, 2.54 mm (LED WS2812, opcional) |
 | 1 | Resistencia 10 kΩ 0805 |
 | 2 | Resistencia 470 kΩ 0805 (opcional) |
 | 1 | Diodo Schottky SS14 / B5819W (SOD-123) |
@@ -31,7 +30,6 @@ Lista completa con referencias y códigos LCSC: `pcb/fabricacion/bom_completa.cs
 | 1 | Interruptor deslizante lateral SPDT, 3 pines a 2 mm (tipo SK12D07), ≥ 0.5 A |
 | 4 | Tornillos M2 (opcional) |
 | 2 | Pulsador táctil 6x6 mm (opcional) |
-| 1 | LED WS2812B pequeño (opcional) |
 
 ## Futuro
 

@@ -7,7 +7,6 @@ SW1,ON/OFF,"Interruptor deslizante SPDT lateral, paso 2 mm (tipo SK12D07 / OS102
 D1,B5819W,"Diodo Schottky 40 V 1 A, SOD-123",Diode_SMD:D_SOD-123,C8598,JLCPCB (opcional) o a mano
 J2,PN5180,"Header hembra 1x13, 2.54 mm, para el modulo PN5180",Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical,,A mano
 J3,VIBRACION,"Header 1x4, 2.54 mm, modulo de vibracion (GND, LED, MOT, VCC)",Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,,A mano
-J4,LED WS2812,"Header 1x3, 2.54 mm, LED WS2812 opcional (VCC, DATA, GND)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,A mano
 SW2,PLAY/PAUSA,"Pulsador tactil 6x6 mm THT (play/pausa, D7)",Button_Switch_THT:SW_PUSH_6mm,,A mano
 SW3,BTN2,"Pulsador tactil 6x6 mm THT (opcional, D6)",Button_Switch_THT:SW_PUSH_6mm,,A mano
 R1,10k,Resistencia 10 kOhm 0805 (pull-up de NSS),Resistor_SMD:R_0805_2012Metric,C17414,JLCPCB (opcional) o a mano

@@ -27,7 +27,7 @@ COMP = {
     "U1": dict(sym="mod", val="XIAO ESP32-C3", fp=f"{KL}:XIAO_ESP32C3_SMD",
                desc="Seeed Studio XIAO ESP32-C3 (pines castellados)",
                pins={"1": ("D0", "VBAT_SENSE"), "2": ("D1", "PN_RST"), "3": ("D2", "PN_BUSY"),
-                     "4": ("D3", "PN_NSS"), "5": ("D4", "VIBE"), "6": ("D5", "LED"),
+                     "4": ("D3", "PN_NSS"), "5": ("D4", "VIBE"), "6": ("D5", None),
                      "7": ("D6", "BTN2"), "8": ("D7", "BTN1"), "9": ("D8", "SPI_SCK"),
                      "10": ("D9", "SPI_MISO"), "11": ("D10", "SPI_MOSI"), "12": ("3V3", "+3V3"),
                      "13": ("GND", "GND"), "14": ("5V", "5V_XIAO")},
@@ -64,10 +64,6 @@ COMP = {
                desc="Header 1x4, 2.54 mm, modulo de vibracion (GND, LED, MOT, VCC)",
                pins={"1": ("GND", "GND"), "2": ("LED", None), "3": ("MOT", "VIBE"), "4": ("VCC", "+3V3")},
                sch=(225, 145), pcb=(7.0, 32.3, 90)),
-    "J4": dict(sym="conn", val="LED WS2812", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-               desc="Header 1x3, 2.54 mm, LED WS2812 opcional (VCC, DATA, GND)",
-               pins={"1": ("VCC", "+3V3"), "2": ("DATA", "LED"), "3": ("GND", "GND")},
-               sch=(225, 170), pcb=(18.4, 32.3, 90)),
     "SW2": dict(sym="push", val="PLAY/PAUSA", fp="Button_Switch_THT:SW_PUSH_6mm",
                 desc="Pulsador tactil 6x6 mm THT (play/pausa, D7)",
                 pins={"1": ("1", "BTN1"), "2": ("2", "GND")},
@@ -113,7 +109,7 @@ COMP = {
 # Posición de las referencias en serigrafía (x, y, rot); None = ocultar
 REFPOS = {
     "C2": (9.4, 5.3, 0), "SW1": (7.5, 19.0, 0), "C3": (4.5, 35.9, 0), "D1": (16.3, 35.2, 0),
-    "J3": (4.9, 32.3, 0), "J4": (25.6, 32.3, 0), "R2": (30.6, 32.0, 0), "R3": (30.6, 34.6, 0),
+    "J3": (4.9, 32.3, 0), "R2": (30.6, 32.0, 0), "R3": (30.6, 34.6, 0),
     "C4": (35.4, 33.3, 90), "J1": (32.5, 23.0, 0), "C5": (36.4, 15.2, 90), "SW2": None, "SW3": None,
     "R1": (14.5, 8.0, 0), "C1": (4.5, 12.5, 90),
 }

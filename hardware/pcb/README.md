@@ -39,7 +39,7 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
-| Vía mínima | 0.3 mm de taladro |
+| Vías | 0.5 mm de taladro / 0.9 mm de diámetro (no hace falta elegir opción de vía especial) |
 
 Montaje por JLCPCB: opcional, solo para los SMD pequeños (R1–R3, C2–C5, D1) con `bom_jlcpcb.csv` y
 `cpl_jlcpcb.csv`. Los códigos LCSC son sugerencias: revisar stock y que la pieza coincida antes de pedir.
@@ -53,12 +53,14 @@ Los módulos, headers, pulsadores, interruptor y conector se sueldan a mano.
 | Borde superior | J2, header 1x13 del PN5180. El módulo sale hacia afuera: su antena no queda sobre la placa |
 | Arriba | C1/C2 junto al pin 5V del PN5180, R1 (pull-up de NSS), U2 (elevador) |
 | Centro | SW1 (interruptor, borde izquierdo), SW2 (play/pausa), SW3 (opcional), J1 (batería) |
-| Abajo del centro | J3 (vibración: GND, LED, MOT, VCC), J4 (LED WS2812 opcional), D1, C3, divisor R2/R3/C4 |
+| Abajo del centro | J3 (vibración: GND, LED, MOT, VCC), D1, C3, divisor R2/R3/C4 |
 | Borde inferior | U1 (XIAO, USB-C "PROG") y U3 (TP4056, USB-C "CARGA"), los dos USB en el mismo borde |
 
 - Pistas de potencia de 0.8 mm (VBAT, VOUT, VSYS, +5V, 5V_XIAO), 3V3 de 0.4 mm, señales de 0.25 mm.
 - Plano de GND en las dos caras con vías de unión; la cara inferior queda casi entera de GND.
-- 4 agujeros M2. Las vías van tapadas por la máscara.
+- Vías de 0.5 mm de taladro (0.9 mm de diámetro; 1.0 mm en potencia): cumplen la regla por defecto
+  de EasyEDA (taladro ≥ 0.5 mm) y el proceso estándar de JLCPCB sin costo extra. Van tapadas por la máscara.
+- 4 agujeros M2.
 - Serigrafía: pines de los headers, polaridad de la batería, ON/OFF, PROG, CARGA y
   "U2: SOLO 5 V". Atrás: aviso de los pads A/B del elevador y de cortar los pines THT.
 

@@ -19,13 +19,13 @@ def cls(name, w, vd=0.6, vdr=0.3):
 def main(proj):
     pro = {
         "board": {"design_settings": {"rules": {
-            "min_clearance": 0.2, "min_track_width": 0.2, "min_via_diameter": 0.5,
-            "min_through_hole_diameter": 0.3, "min_copper_edge_clearance": 0.3,
+            "min_clearance": 0.2, "min_track_width": 0.2, "min_via_diameter": 0.9,
+            "min_through_hole_diameter": 0.5, "min_copper_edge_clearance": 0.3,
             "min_hole_clearance": 0.25, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0,
             "min_text_height": 0.8, "min_text_thickness": 0.08}}},
         "meta": {"filename": "lector_magico.kicad_pro", "version": 1},
         "net_settings": {
-            "classes": [cls("Default", 0.25), cls("Potencia", 0.8, 0.8, 0.4), cls("3V3", 0.4)],
+            "classes": [cls("Default", 0.25, 0.9, 0.5), cls("Potencia", 0.8, 1.0, 0.5), cls("3V3", 0.4, 0.9, 0.5)],
             "meta": {"version": 3},
             "netclass_patterns": [{"netclass": "Potencia", "pattern": p} for p in POTENCIA]
                                  + [{"netclass": "3V3", "pattern": "+3V3"}]},
