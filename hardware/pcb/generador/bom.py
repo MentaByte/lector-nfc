@@ -39,7 +39,7 @@ def main(pos, out):
         w.writerow(["Referencia", "Valor", "Descripcion", "Huella", "LCSC", "Montaje"])
         for ref, c in COMP.items():
             w.writerow([ref, c["val"], c["desc"], c["fp"], c.get("lcsc", ""),
-                        "JLCPCB (opcional) o a mano" if ref in SMD_JLC else "A mano"])
+                        "A mano"])
         w.writerow(["H1-H3", "M2", "Agujero de montaje 2.2 mm (3)", "MountingHole_2.2mm_M2", "", "-"])
 
 

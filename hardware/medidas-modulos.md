@@ -29,7 +29,7 @@ enchufar el cable). Pads OUT/B a ±3.6 y ±6.0 mm del centro, alargados hacia el
 
 | Dato | Valor |
 |---|---|
-| Placa | ≈ 24 × 24 mm |
+| Placa | ≈ 24 × 26 mm (26 a lo largo del header) |
 | Conector | 4 pines, paso 2.54 mm, en un borde: **GND, LED, MOT, VCC** |
 | Uso | GND → GND, MOT → D4 (VIBE), VCC → 3V3. **LED sin conectar** (igual que en el prototipo) |
 

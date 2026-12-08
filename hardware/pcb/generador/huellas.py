@@ -129,14 +129,14 @@ def boost():
 
 
 def vibracion():
-    """Módulo de vibración de 24 x 24 mm montado plano sobre la placa.
+    """Módulo de vibración de 24 x 26 mm (26 a lo largo del header) montado plano sobre la placa.
     Header de 4 pines en el borde izquierdo (vista de arriba): GND, LED, MOT, VCC.
     """
-    W = H = 24.0
+    W, H = 24.0, 26.0
     b = ""
     b += text("reference", "REF**", 2.0, -2.0, "F.Fab")
     b += text("value", "VIBRACION", 2.0, 2.0, "F.Fab", 0.8)
-    x0, y0 = -W / 2 + 2.3, -H / 2 + 5.1
+    x0, y0 = -W / 2 + 2.3, -H / 2 + 8.5
     for k, nm in enumerate(["GND", "LED", "MOT", "VCC"]):
         y = y0 + 2.54 * k
         b += pad_tht(str(k + 1), x0, y, 1.7, 1.7, 1.0, "rect" if k == 0 else "circle")
@@ -146,13 +146,34 @@ def vibracion():
     b += rect(-W / 2, -H / 2, W / 2, H / 2, "F.SilkS")
     b += text("user", "MODULO VIBRACION", 0, 6.0, "F.SilkS", 1.0)
     b += text("user", "(cinta doble faz debajo)", 0, 8.0, "F.SilkS", 0.8)
-    return footprint("VIBRACION_MODULO", "Modulo de vibracion 24 x 24 mm con header 1x4 2.54 mm (GND, LED, MOT, VCC)", b)
+    return footprint("VIBRACION_MODULO", "Modulo de vibracion 24 x 26 mm con header 1x4 2.54 mm (GND, LED, MOT, VCC)", b)
+
+
+def sk12f14():
+    """Interruptor deslizante SK12F14-G4 (lateral): 3 pines a 3.0 mm y 2 patas de fijación.
+    Cuerpo 13 x 5.7 mm; la palanca sale por -y (frente). Pin 1 en -x.
+    Medidas de la ficha de Vistronica: verificar con impresión 1:1.
+    """
+    b = ""
+    b += text("reference", "REF**", 0, 4.4, "F.Fab")
+    b += text("value", "SK12F14", 0, 0, "F.Fab", 0.8)
+    for k in range(3):
+        b += pad_tht(str(k + 1), -3.0 + 3.0 * k, 0, 1.8, 1.8, 1.1, "rect" if k == 0 else "circle")
+    for x in (-6.3, 6.3):
+        b += (f'  (pad "" thru_hole oval (at {x:.3f} 0) (size 2.4 1.9) (drill oval 1.8 1.3) '
+              f'(layers "*.Cu" "*.Mask") (tstamp {u()}))\n')
+    b += rect(-6.5, -2.85, 6.5, 2.85, "F.Fab", 0.1)
+    b += rect(-1.5, -6.0, 1.5, -2.85, "F.Fab", 0.1)
+    b += line(-6.6, -2.95, 6.6, -2.95, "F.SilkS")
+    b += rect(-7.75, -6.25, 7.75, 3.1, "F.CrtYd", 0.05)
+    return footprint("SW_SK12F14_G4", "Interruptor deslizante lateral SK12F14-G4, 3 pines paso 3.0 mm (ficha Vistronica)", b)
 
 
 def escribir(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     for fn, txt in [("XIAO_ESP32C3_SMD", xiao()), ("TP4056_USBC_MINI", tp4056()),
-                    ("BOOST_MINI_5V", boost()), ("VIBRACION_MODULO", vibracion())]:
+                    ("BOOST_MINI_5V", boost()), ("VIBRACION_MODULO", vibracion()),
+                    ("SW_SK12F14_G4", sk12f14())]:
         with open(os.path.join(dirpath, fn + ".kicad_mod"), "w") as f:
             f.write(txt)
 
