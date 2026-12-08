@@ -14,17 +14,22 @@
 
 ## Para la PCB
 
+Lista completa con referencias y códigos LCSC: `pcb/fabricacion/bom_completa.csv`.
+
 | Cantidad | Componente |
 |---|---|
-| 1 | Conector JST-PH 2.0, 2 pines |
+| 1 | Conector JST-PH 2.0, 2 pines, vertical (B2B-PH-K) |
 | 1 | Header hembra 1x13, 2.54 mm |
-| 2 | Header hembra 1x3, 2.54 mm |
+| 1 | Header 1x4, 2.54 mm (vibración) |
+| 1 | Header 1x3, 2.54 mm (LED WS2812, opcional) |
 | 1 | Resistencia 10 kΩ 0805 |
 | 2 | Resistencia 470 kΩ 0805 (opcional) |
 | 1 | Diodo Schottky SS14 / B5819W (SOD-123) |
 | 2 | Condensador 100 nF 0805 |
 | 2 | Condensador 10 µF 0805 |
-| 1 | Condensador 100 µF 10 V (electrolítico SMD o tantalio) |
+| 1 | Condensador 100 µF 10 V, electrolítico SMD 5 × 5.4 mm |
+| 1 | Interruptor deslizante lateral SPDT, 3 pines a 2 mm (tipo SK12D07), ≥ 0.5 A |
+| 4 | Tornillos M2 (opcional) |
 | 2 | Pulsador táctil 6x6 mm (opcional) |
 | 1 | LED WS2812B pequeño (opcional) |
 

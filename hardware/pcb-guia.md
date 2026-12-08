@@ -1,7 +1,7 @@
 # Guía de diseño de la PCB (2 capas, EasyEDA)
 
 FR4, 1.6 mm, HASL. Lo más compacta posible para una caja de bolsillo.
-La especificación completa de la PCB v1 (netlist, interruptor DPDT y reposo profundo) está en `pcb-prompt.md`.
+La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño terminado en `pcb/`.
 `conexiones.md` describe el cableado del prototipo en protoboard.
 
 ## Huellas
@@ -12,7 +12,7 @@ La especificación completa de la PCB v1 (netlist, interruptor DPDT y reposo pro
 - **U2** elevador: 4 pads (IN+, IN−, OUT+, OUT−) con medidas tomadas del módulo real.
 - **J1** JST-PH 2.0, 2 pines, con + y − marcados en serigrafía.
 - **SW1** interruptor deslizante lateral, en el borde.
-- **J3** header 1x3 para el módulo de vibración. **J4** header 1x3 para LED WS2812 (opcional).
+- **J3** header 1x4 para el módulo de vibración (GND, LED, MOT, VCC). **J4** header 1x3 para LED WS2812 (opcional).
 - **SW2, SW3** pulsadores 6x6 mm (opcionales).
 - Pasivos 0805 (ver `conexiones.md`).
 
@@ -35,9 +35,7 @@ La especificación completa de la PCB v1 (netlist, interruptor DPDT y reposo pro
 2. Revisar la vista 3D.
 3. Imprimir a escala 1:1 en papel y poner encima los módulos reales.
 
-## Datos pendientes de medir
+## Medidas de los módulos
 
-- Separación de los pads del elevador.
-- Orden de pines del módulo de vibración.
-- Medidas y agujeros del módulo PN5180.
-- Formato: apilado o en línea.
+Tomadas de los módulos reales: ver `medidas-modulos.md`. Formato elegido: PN5180 en línea,
+saliendo de la placa por el borde superior.

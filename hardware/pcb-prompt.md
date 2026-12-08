@@ -1,5 +1,9 @@
 # Prompt / especificación de la PCB v1
 
+> **Diseño hecho:** ver `hardware/pcb/`. Las medidas pendientes se tomaron de los módulos reales
+> (`hardware/medidas-modulos.md`). Cambios respecto a este texto: J3 es 1x4 (GND, LED, MOT, VCC),
+> J1 es JST-PH vertical, la placa quedó de 38 × 58 mm y el PN5180 va en línea, saliendo de la placa.
+
 Prompt autocontenido para la sesión de diseño de la PCB (EasyEDA o herramienta con IA).
 Repositorio del proyecto: https://github.com/MentaByte/lector-nfc
 
