@@ -19,25 +19,30 @@ Los códigos LCSC son los que usa `bom_jlcpcb.csv`. Revisar stock y que la ficha
 
 ## Componentes de la placa
 
-"JLCPCB" en la última columna significa que se pueden pedir montados con la PCB (opcional);
-si no, se sueldan a mano. Los 0805 se sueldan bien con cautín.
+Todo se suelda a mano con cautín: la PCB se pide **sin montaje** (solo la placa, ~US$4 + envío).
+Las resistencias y condensadores 0805 tienen pads alargados ("HandSolder") para que sea fácil.
+Con punta fina (≤ 1 mm), flux y estaño de 0.5–0.6 mm alcanza; una pinza ayuda con Q1 y los 0805.
 
-| Ref | Cant. | Valor / pieza exacta | Encapsulado / medida | LCSC | Montaje |
-|---|---|---|---|---|---|
-| Q1 | 1 | MOSFET canal P **AO3401A** (30 V, 4 A) | SOT-23 | C15127 | JLCPCB o mano |
-| R4 | 1 | Resistencia 100 kΩ 1 % | 0805 | C149504 | JLCPCB o mano |
-| R1 | 1 | Resistencia 10 kΩ 1 % | 0805 | C17414 | JLCPCB o mano |
-| R2, R3 | 2 | Resistencia 470 kΩ 1 % (divisor de batería, opcional) | 0805 | C17709 | JLCPCB o mano |
-| C2, C4 | 2 | Condensador 100 nF 50 V X7R | 0805 | C49678 | JLCPCB o mano |
-| C3, C5 | 2 | Condensador 10 µF 25 V X5R | 0805 | C15850 | JLCPCB o mano |
-| D1 | 1 | Diodo Schottky **B5819W** (40 V, 1 A) | SOD-123 | C8598 | JLCPCB o mano |
-| C1 | 1 | Electrolítico SMD **100 µF 10 V** (o 16 V) | **5 × 5.4 mm** (diámetro 5 mm, alto 5.4 mm) | elegir uno en LCSC | Mano |
-| SW1 | 1 | Interruptor deslizante **SHOU HAN SK12D07VG4** (SPDT, lateral, THT) | 3 pines a **2.0 mm** + 2 patas de fijación | C393937 | JLCPCB o mano |
-| J1 | 1 | Conector **JST-PH B2B-PH-K-S** (2 pines, vertical, paso 2.0 mm) | THT | C131337 | Mano |
-| J2 | 1 | Header **hembra** 1x13, paso 2.54 mm, recto | THT | — | Mano |
-| — | 1 | Header **macho** 1x13, paso 2.54 mm, recto (para el PN5180, si no lo trae soldado) | THT | — | Mano |
-| J3 | 1 | Header **macho** 1x4, paso 2.54 mm, **recto** (normalmente viene con el módulo) | THT | — | Mano |
-| J5 | 1 | Header **macho** 1x3, paso 2.54 mm, recto | THT | — | Mano |
+Los códigos LCSC sirven para comprar en lcsc.com (mínimos de 10–100 unidades, cuestan centavos).
+En AliExpress o en una tienda local sirve cualquier pieza con el mismo valor y encapsulado:
+un kit de resistencias 0805 y otro de condensadores 0805 cubre R1–R4 y C2–C5.
+
+| Ref | Cant. | Valor / pieza exacta | Encapsulado / medida | LCSC |
+|---|---|---|---|---|
+| Q1 | 1 | MOSFET canal P **AO3401A** (30 V, 4 A) | SOT-23 | C15127 |
+| R4 | 1 | Resistencia 100 kΩ 1 % | 0805 | C149504 |
+| R1 | 1 | Resistencia 10 kΩ 1 % | 0805 | C17414 |
+| R2, R3 | 2 | Resistencia 470 kΩ 1 % (divisor de batería, opcional) | 0805 | C17709 |
+| C2, C4 | 2 | Condensador 100 nF 50 V X7R | 0805 | C49678 |
+| C3, C5 | 2 | Condensador 10 µF 25 V X5R | 0805 | C15850 |
+| D1 | 1 | Diodo Schottky **B5819W** (40 V, 1 A) | SOD-123 | C8598 |
+| C1 | 1 | Electrolítico SMD **100 µF 10 V** (o 16 V) | **5 × 5.4 mm** (diámetro 5 mm, alto 5.4 mm) | C2891567 (verificar 5 × 5.4 mm) |
+| SW1 | 1 | Interruptor deslizante **SHOU HAN SK12D07VG4** (SPDT, lateral, THT) | 3 pines a **2.0 mm** + 2 patas de fijación | C393937 |
+| J1 | 1 | Conector **JST-PH B2B-PH-K-S** (2 pines, vertical, paso 2.0 mm) | THT | C131337 |
+| J2 | 1 | Header **hembra** 1x13, paso 2.54 mm, recto | THT | — |
+| — | 1 | Header **macho** 1x13, paso 2.54 mm, recto (para el PN5180, si no lo trae soldado) | THT | — |
+| J3 | 1 | Header **macho** 1x4, paso 2.54 mm, **recto** (normalmente viene con el módulo) | THT | — |
+| J5 | 1 | Header **macho** 1x3, paso 2.54 mm, recto | THT | — |
 
 ### Sobre SW1
 

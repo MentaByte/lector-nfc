@@ -41,10 +41,9 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
 | Vías | 0.5 mm de taladro / 0.9 mm de diámetro (no hace falta elegir opción de vía especial) |
 
-Montaje por JLCPCB: opcional, solo para los SMD pequeños (R1–R4, C2–C5, D1, Q1) y SW1 con `bom_jlcpcb.csv` y
-`cpl_jlcpcb.csv`. Los códigos LCSC son sugerencias: revisar stock y que la pieza coincida antes de pedir.
-C1 (100 µF 10 V electrolítico 5×5.4 mm) no tiene código: elegir uno en LCSC o soldarlo a mano.
-Los módulos, headers y el conector de batería se sueldan a mano. Qué comprar exactamente: `../materiales.md`.
+Pedir **solo la PCB, sin "PCB Assembly"**: todo se suelda a mano con cautín (lista de compra en
+`../materiales.md`). `bom_jlcpcb.csv` y `cpl_jlcpcb.csv` quedan por si algún día conviene el montaje,
+pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 
 ## Distribución
 
@@ -78,6 +77,10 @@ Los módulos, headers y el conector de batería se sueldan a mano. Qué comprar 
 
 - La batería va pegada atrás: **cortar al ras los pines THT** y poner cinta kapton o espuma entre la
   placa y la batería.
+- Orden sugerido: primero los SMD chicos (Q1, D1, R1–R4, C2–C5), después C1, SW1, J1 y los headers,
+  y al final los módulos. Con flux: estañar un pad, fijar la pieza, soldar el otro lado y repasar el primero.
+- Polaridad: **D1** con la franja (cátodo) hacia abajo, del lado de SW1/C3; **C1** con el "+" de la
+  serigrafía en el pad de abajo (el electrolítico tiene marcado el **negativo**); **Q1** con el pin solo a la derecha.
 - XIAO: soldar por los pines castellados (pads alargados hacia afuera).
 - TP4056 y elevador: un trozo de pin (o alambre) por cada agujero del módulo y de la placa.
 - PN5180: header macho en el módulo y hembra en J2, o soldado directo con pines para que quede más bajo.
