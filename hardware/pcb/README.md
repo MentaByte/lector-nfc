@@ -1,7 +1,7 @@
 # PCB v1 del Lector Mágico
 
-PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 58 mm** donde se sueldan los módulos:
-XIAO ESP32-C3, cargador TP4056, elevador de 5 V y el lector PN5180 (por header). Sigue la
+PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 68 mm** donde se sueldan los módulos:
+XIAO ESP32-C3, cargador TP4056, elevador de 5 V, módulo de vibración y el lector PN5180 (por header). Sigue la
 especificación de `../pcb-prompt.md` y las medidas de `../medidas-modulos.md`.
 
 ![Cara superior](imagenes/pcb_superior.png)
@@ -35,16 +35,16 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Opción | Valor |
 |---|---|
 | Capas | 2 |
-| Dimensiones | 38 × 58 mm (las detecta del Gerber) |
+| Dimensiones | 38 × 68 mm (las detecta del Gerber) |
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
 | Vías | 0.5 mm de taladro / 0.9 mm de diámetro (no hace falta elegir opción de vía especial) |
 
-Montaje por JLCPCB: opcional, solo para los SMD pequeños (R1–R3, C2–C5, D1) con `bom_jlcpcb.csv` y
+Montaje por JLCPCB: opcional, solo para los SMD pequeños (R1–R4, C2–C5, D1, Q1) y SW1 con `bom_jlcpcb.csv` y
 `cpl_jlcpcb.csv`. Los códigos LCSC son sugerencias: revisar stock y que la pieza coincida antes de pedir.
 C1 (100 µF 10 V electrolítico 5×5.4 mm) no tiene código: elegir uno en LCSC o soldarlo a mano.
-Los módulos, headers, pulsadores, interruptor y conector se sueldan a mano.
+Los módulos, headers y el conector de batería se sueldan a mano. Qué comprar exactamente: `../materiales.md`.
 
 ## Distribución
 
@@ -52,22 +52,23 @@ Los módulos, headers, pulsadores, interruptor y conector se sueldan a mano.
 |---|---|
 | Borde superior | J2, header 1x13 del PN5180. El módulo sale hacia afuera: su antena no queda sobre la placa |
 | Arriba | C1/C2 junto al pin 5V del PN5180, R1 (pull-up de NSS), U2 (elevador) |
-| Centro | SW1 (interruptor, borde izquierdo), SW2 (play/pausa), SW3 (opcional), J1 (batería) |
-| Abajo del centro | J3 (vibración: GND, LED, MOT, VCC), D1, C3, divisor R2/R3/C4 |
+| Borde izquierdo | SW1 (interruptor deslizante), D1, C3 |
+| Centro | J3: módulo de vibración 24 × 24 mm acostado sobre la placa |
+| Borde derecho | J1 (batería), J5 (botones de la caja: PLY, GND, BT2), Q1 + R4 (encendido) |
 | Borde inferior | U1 (XIAO, USB-C "PROG") y U3 (TP4056, USB-C "CARGA"), los dos USB en el mismo borde |
 
 - Pistas de potencia de 0.8 mm (VBAT, VOUT, VSYS, +5V, 5V_XIAO), 3V3 de 0.4 mm, señales de 0.25 mm.
 - Plano de GND en las dos caras con vías de unión; la cara inferior queda casi entera de GND.
 - Vías de 0.5 mm de taladro (0.9 mm de diámetro; 1.0 mm en potencia): cumplen la regla por defecto
   de EasyEDA (taladro ≥ 0.5 mm) y el proceso estándar de JLCPCB sin costo extra. Van tapadas por la máscara.
-- 4 agujeros M2.
+- 3 agujeros M2 (dos arriba, uno a la izquierda).
 - Serigrafía: pines de los headers, polaridad de la batería, ON/OFF, PROG, CARGA y
   "U2: SOLO 5 V". Atrás: aviso de los pads A/B del elevador y de cortar los pines THT.
 
 ## Antes de fabricar
 
 1. **Imprimir a escala 1:1** (`imagenes/pcb_ensamble.png` muestra contornos y pads) y poner encima el
-   TP4056, el elevador, el módulo de vibración y la XIAO. Las medidas de los módulos salen de fotos
+   TP4056, el elevador, el módulo de vibración, SW1 y la XIAO. Las medidas de los módulos salen de fotos
    (±0.5 mm): si un pad no calza, moverlo en la huella de EasyEDA.
 2. Confirmar la polaridad del conector de la batería: J1 tiene **+ a la izquierda** (marcado en la placa).
    Hay baterías con el cable al revés.
@@ -80,9 +81,11 @@ Los módulos, headers, pulsadores, interruptor y conector se sueldan a mano.
 - XIAO: soldar por los pines castellados (pads alargados hacia afuera).
 - TP4056 y elevador: un trozo de pin (o alambre) por cada agujero del módulo y de la placa.
 - PN5180: header macho en el módulo y hembra en J2, o soldado directo con pines para que quede más bajo.
-- Módulo de vibración: con cables a J3 para pegarlo donde se sienta mejor, o con un header acodado.
-- SW1: interruptor deslizante lateral de 3 pines a paso 2 mm (tipo SK12D07 / OS102011MA1Q).
-  Por él pasa toda la corriente (~0.5 A en los picos): elegir uno de al menos 0.5 A.
+- Módulo de vibración: acostado sobre su contorno en la placa, con el header 1x4 recto soldado en J3
+  (doblado 90° o con el módulo apoyado de lado) y cinta doble faz de espuma debajo. El motor queda hacia arriba.
+- Botones: van en la caja, con cable a J5. Cada pulsador entre su pin (PLY o BT2) y GND.
+- SW1: SHOU HAN SK12D07VG4 (LCSC C393937), lateral, 3 pines a 2 mm. Solo maneja la compuerta de Q1
+  (AO3401A), que es el que conmuta la batería: por SW1 pasan unos µA.
 - D1 permite usar el monitor serie con el lector encendido: ya no hace falta apagar SW1 para programar.
 
 ## Regenerar el diseño

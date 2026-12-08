@@ -14,7 +14,7 @@ from scipy.ndimage import distance_transform_edt
 
 G = 0.1            # paso de grilla (mm)
 CLR = 0.2          # separación cobre-cobre (mm)
-MARGEN = 0.1      # margen por cuantización
+MARGEN = 0.13      # margen por cuantización
 EDGE = 0.35        # cobre al borde (mm)
 COSTO_B = 3.0      # la capa inferior es el plano de tierra: se usa poco
 COSTO_VIA = 25.0
@@ -26,7 +26,7 @@ REDES = [
     ("+5V", [0.8, 0.6, 0.5]), ("5V_XIAO", [0.8, 0.6, 0.5]), ("+3V3", [0.4, 0.3, 0.25]),
     ("SPI_SCK", [0.25, 0.2]), ("SPI_MISO", [0.25, 0.2]), ("SPI_MOSI", [0.25, 0.2]),
     ("PN_NSS", [0.25, 0.2]), ("PN_RST", [0.25, 0.2]), ("PN_BUSY", [0.25, 0.2]),
-    ("VIBE", [0.25, 0.2]), ("BTN1", [0.25, 0.2]), ("BTN2", [0.25, 0.2]),
+    ("VIBE", [0.25, 0.2]), ("GATE", [0.25, 0.2]), ("BTN1", [0.25, 0.2]), ("BTN2", [0.25, 0.2]),
     ("VBAT_SENSE", [0.25, 0.2]),
 ]
 VIA_POT = (1.0, 0.5)
@@ -329,12 +329,18 @@ class Placa:
 
 def main(inp, out):
     d = json.load(open(inp))
-    placa = Placa(d)
-    fallas = []
-    for net, anchos in REDES:
-        print("ruteando", net, flush=True)
-        if not placa.rutear_red(net, anchos):
-            fallas.append(net)
+    orden = list(REDES)
+    for intento in range(6):
+        placa = Placa(d)
+        fallas = []
+        for net, anchos in orden:
+            print("ruteando", net, flush=True)
+            if not placa.rutear_red(net, anchos):
+                fallas.append(net)
+        if not fallas:
+            break
+        print(f"intento {intento + 1}: fallan {fallas}; se rutean primero", flush=True)
+        orden = [r for r in orden if r[0] in fallas] + [r for r in orden if r[0] not in fallas]
     placa.gnd_fanout()
     excl = [tuple(r) for r in d.get("sin_costuras", [])]
     placa.costuras(excluir=excl)

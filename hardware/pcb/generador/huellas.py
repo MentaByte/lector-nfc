@@ -128,10 +128,31 @@ def boost():
     return footprint("BOOST_MINI_5V", "Modulo elevador Multi-function Mini Boost (5 V), 11.4 x 22 mm (medido)", b)
 
 
+def vibracion():
+    """Módulo de vibración de 24 x 24 mm montado plano sobre la placa.
+    Header de 4 pines en el borde izquierdo (vista de arriba): GND, LED, MOT, VCC.
+    """
+    W = H = 24.0
+    b = ""
+    b += text("reference", "REF**", 2.0, -2.0, "F.Fab")
+    b += text("value", "VIBRACION", 2.0, 2.0, "F.Fab", 0.8)
+    x0, y0 = -W / 2 + 2.3, -H / 2 + 5.1
+    for k, nm in enumerate(["GND", "LED", "MOT", "VCC"]):
+        y = y0 + 2.54 * k
+        b += pad_tht(str(k + 1), x0, y, 1.7, 1.7, 1.0, "rect" if k == 0 else "circle")
+        b += text("user", nm, x0 + 2.6, y, "F.SilkS", 0.8)
+    b += rect(-W / 2, -H / 2, W / 2, H / 2, "F.Fab", 0.1)
+    b += rect(-W / 2 - 0.25, -H / 2 - 0.25, W / 2 + 0.25, H / 2 + 0.25, "F.CrtYd", 0.05)
+    b += rect(-W / 2, -H / 2, W / 2, H / 2, "F.SilkS")
+    b += text("user", "MODULO VIBRACION", 0, 6.0, "F.SilkS", 1.0)
+    b += text("user", "(cinta doble faz debajo)", 0, 8.0, "F.SilkS", 0.8)
+    return footprint("VIBRACION_MODULO", "Modulo de vibracion 24 x 24 mm con header 1x4 2.54 mm (GND, LED, MOT, VCC)", b)
+
+
 def escribir(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     for fn, txt in [("XIAO_ESP32C3_SMD", xiao()), ("TP4056_USBC_MINI", tp4056()),
-                    ("BOOST_MINI_5V", boost())]:
+                    ("BOOST_MINI_5V", boost()), ("VIBRACION_MODULO", vibracion())]:
         with open(os.path.join(dirpath, fn + ".kicad_mod"), "w") as f:
             f.write(txt)
 

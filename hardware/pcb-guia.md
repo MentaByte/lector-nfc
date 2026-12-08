@@ -12,8 +12,9 @@ La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño t
 - **U2** elevador: 4 pads (IN+, IN−, OUT+, OUT−) con medidas tomadas del módulo real.
 - **J1** JST-PH 2.0, 2 pines, con + y − marcados en serigrafía.
 - **SW1** interruptor deslizante lateral, en el borde.
-- **J3** header 1x4 para el módulo de vibración (GND, LED, MOT, VCC).
-- **SW2, SW3** pulsadores 6x6 mm (opcionales).
+- **J3** módulo de vibración 24 × 24 mm montado sobre la placa con header 1x4 (GND, LED, MOT, VCC).
+- **J5** header 1x3 para los botones de la caja (PLAY, GND, BTN2).
+- **Q1** AO3401A + **R4** 100k: SW1 solo maneja la compuerta.
 - Pasivos 0805 (ver `conexiones.md`).
 
 ## Reglas
@@ -22,10 +23,10 @@ La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño t
   bajo toda la antena y al menos 10 mm alrededor.
 - El elevador lejos de la antena NFC y del conector de antena de la XIAO. Lazos cortos.
 - C1 y C2 pegados al pin +5V de J2. C3 junto al 3V3 de la XIAO.
-- Pistas de potencia ≥ 0.5 mm (VBAT, VBAT_SW, +5V, GND). Señales 0.25 mm. SPI corto y directo.
+- Pistas de potencia ≥ 0.5 mm (VBAT, VOUT, VSYS, +5V, GND). Señales 0.25 mm. SPI corto y directo.
 - Sin pull-downs en D8 y D9.
 - Plano de tierra en la capa inferior (excepto la zona de antena), con vías de unión.
-- 4 agujeros M2.
+- Agujeros M2 (la v1 tiene 3).
 - Serigrafía: nombres de pines, polaridad de batería, ON/OFF y
   "U2: SOLO 5 V, verificar antes de conectar el PN5180".
 

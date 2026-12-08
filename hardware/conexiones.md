@@ -55,7 +55,7 @@ Todas las tierras (−) unidas.
 | Elemento | Conexión |
 |---|---|
 | Batería + / − | B+ / B− del cargador (siempre conectada) |
-| Cargador OUT+ | Interruptor → IN+ del elevador |
+| Cargador OUT+ | Q1 (AO3401A, controlado por el interruptor) → IN+ del elevador |
 | Cargador OUT− | GND |
 | Elevador OUT+ | Pin 5V de la XIAO y +5V del PN5180 |
 | Elevador OUT− | GND |
@@ -86,5 +86,5 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 | Ref | Conexión |
 |---|---|
 | J3 vibración (1x4) | GND, LED (sin conectar), MOT = VIBE, VCC = +3V3 |
-| SW2 botón | BTN1 (D7) → GND |
-| SW3 botón | BTN2 (D6) → GND |
+| J5 botones (1x3) | PLY = BTN1 (D7), GND, BT2 = BTN2 (D6); cada pulsador de la caja entre su pin y GND |
+| Q1 AO3401A + R4 100k | Interruptor de encendido: fuente = OUT+ del cargador, drenador = IN+ del elevador. SW1 une la compuerta a GND (encendido); R4 la sube a OUT+ (apagado) |

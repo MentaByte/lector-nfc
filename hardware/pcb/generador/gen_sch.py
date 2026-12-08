@@ -16,11 +16,11 @@ ROOT = str(uuid.uuid4())
 
 # Posiciones en la hoja (mm, A4 apaisada); cuadricula de 2.54
 POS = {
-    "J1": (25.4, 45.72), "U3": (58.42, 45.72), "SW1": (96.52, 43.18), "C5": (116.84, 45.72),
+    "J1": (25.4, 45.72), "U3": (58.42, 45.72), "Q1": (93.98, 45.72), "SW1": (111.76, 30.48), "R4": (81.28, 35.56), "C5": (116.84, 45.72),
     "U2": (144.78, 45.72), "C1": (185.42, 45.72), "C2": (198.12, 45.72), "D1": (226.06, 45.72),
     "R2": (246.38, 45.72), "R3": (261.62, 45.72), "C4": (276.86, 45.72),
     "U1": (73.66, 127.0), "C3": (30.48, 127.0), "R1": (152.4, 106.68), "J2": (182.88, 129.54),
-    "J3": (241.3, 116.84), "SW2": (35.56, 167.64), "SW3": (55.88, 167.64),
+    "J3": (241.3, 116.84), "J5": (241.3, 147.32),
 }
 
 
@@ -82,6 +82,15 @@ def simbolo(ref, c):
                   + poly([(1.27, 1.27), (1.27, -1.27)]))
         lp = [("2", -3.81, 0, 0), ("1", 3.81, 0, 180)]  # A izquierda, K derecha
         txt = libsym(nombre, cuerpo, [pin(n, "~", x, y, a, 2.54) for n, x, y, a in lp], True, True, "D")
+        return nombre, txt, lp
+    if t == "pmos":
+        nombre = "lector:PMOS_GSD"
+        cuerpo = (poly([(-2.54, 0), (-1.27, 0), (-1.27, 1.778)]) + poly([(2.54, 0), (1.27, 0), (1.27, 1.778)])
+                  + poly([(-1.778, 1.778), (1.778, 1.778)], 0.508) + poly([(-1.778, 2.794), (1.778, 2.794)])
+                  + poly([(0, 2.794), (0, 5.08 - 2.54)]) + poly([(0, 1.778), (-0.508, 1.016), (0.508, 1.016), (0, 1.778)], fill="outline"))
+        lp = [("2", -5.08, 0, 0), ("3", 5.08, 0, 180), ("1", 0, 5.08, 270)]
+        txt = libsym(nombre, cuerpo, [pin(n, nm, x, y, a, 2.54) for (n, x, y, a), nm in zip(lp, ["S", "D", "G"])],
+                     False, False, "Q")
         return nombre, txt, lp
     if t == "spdt":
         nombre = "lector:SW_SPDT"
@@ -149,7 +158,7 @@ def generar(proj):
         if c["sym"] in ("res", "cap", "cpol", "push"):
             props = (f'    (property "Reference" "{ref}" (at {X + 2.6:.2f} {Y - 1:.2f} 0) (effects (font (size 1.27 1.27)) (justify left)))\n'
                      f'    (property "Value" "{c["val"]}" (at {X + 2.6:.2f} {Y + 1.3:.2f} 0) (effects (font (size 1.27 1.27)) (justify left)))\n')
-        if c["sym"] in ("diode", "spdt"):
+        if c["sym"] in ("diode", "spdt", "pmos"):
             props = (f'    (property "Reference" "{ref}" (at {X:.2f} {Y - 5:.2f} 0) {F})\n'
                      f'    (property "Value" "{c["val"]}" (at {X:.2f} {Y + 5:.2f} 0) {F})\n')
         props += f'    (property "Footprint" "{c["fp"]}" (at {X:.2f} {Y:.2f} 0) {FH})\n'
@@ -169,7 +178,7 @@ def generar(proj):
             else:
                 cuerpo += f'  (no_connect (at {ax:.2f} {ay:.2f}) (uuid {u()}))\n'
 
-    cuerpo += nota("ALIMENTACION: bateria siempre en el cargador (U3). SW1 corta la salida.\n"
+    cuerpo += nota("ALIMENTACION: bateria siempre en el cargador (U3). Q1 corta la salida; SW1 solo maneja su compuerta.\n"
                    "U2 eleva a 5 V para el PN5180 y para la XIAO (via D1).", 20.32, 20.32)
     cuerpo += nota("U2 viene en 12 V de fabrica: dejar los pads A y B ABIERTOS (5 V) y medir antes de conectar.", 20.32, 68.58, 1.27)
     cuerpo += nota("R2/R3 miden la bateria despues de SW1 (no consumen apagado).", 220.98, 66.04, 1.27)
@@ -177,7 +186,7 @@ def generar(proj):
                    "Sin pull-down en D8/D9 (pines de arranque). R1 mantiene el PN5180 inactivo al arrancar.", 20.32, 93.98)
     cuerpo += nota("J2: header 1x13 del modulo PN5180 (orden verificado en el modulo real).\n"
                    "+5V = radio, +3V3 = logica: nunca unidos.", 165.1, 168.91, 1.27)
-    cuerpo += nota("J3: modulo de vibracion (GND, LED, MOT, VCC). El pin LED no se usa.", 213.36, 160.02, 1.27)
+    cuerpo += nota("J3: modulo de vibracion montado en la placa (GND, LED, MOT, VCC). El pin LED no se usa.\nJ5: botones de la caja, cada uno entre su pin y GND.", 213.36, 160.02, 1.27)
 
     sch = (f'(kicad_sch (version 20230121) (generator eeschema)\n'
            f'  (uuid {ROOT})\n  (paper "A4")\n'
