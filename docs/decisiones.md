@@ -42,6 +42,19 @@ la batería queda siempre en el cargador, el interruptor corta la salida hacia e
 se alimenta por su pin 5V desde el elevador. Así se carga con el lector apagado y el LED del
 cargador indica bien cuándo termina. Reemplaza al plan anterior del interruptor DPDT y reposo profundo.
 
+## Botón
+Botón de play/pausa en D7 (GPIO20) a GND, con pull-up interno. Se lee por interrupción porque
+la búsqueda de tags bloquea el bucle y se perdían pulsaciones rápidas. El lector envía "BTN1"
+por la misma característica que los tags y la app decide la acción.
+D6 (GPIO21) queda como segundo botón opcional: es la salida TX del UART0 y el chip la activa
+un instante al arrancar.
+
+## Batería baja
+Con la batería muy descargada, los picos de consumo del PN5180 y del motor de vibración hacen
+caer el voltaje y el sistema se apaga o reinicia (al presionar el botón, por ejemplo).
+Pendiente: medir la batería (divisor 470k/470k en D0, ya en la PCB) y avisar con un patrón de
+vibración y en la app antes de llegar a ese punto.
+
 ## Pendientes conocidos
 - Los pines D8 y D9 de la XIAO C3 son de arranque: si el PN5180 impide la carga del programa,
   poner una resistencia de 10 kΩ de NSS a 3V3 (ya incluida en el diseño de la PCB).
