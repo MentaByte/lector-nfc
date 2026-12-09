@@ -1,10 +1,8 @@
 # Lista de materiales
 
-Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **38 × 68 mm**. Las medidas de cada
+Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **38 × 70 mm**. Las medidas de cada
 pieza son las que espera su huella: si se compra otra variante, comparar con la columna "Medida".
 La lista por referencia también está en `pcb/fabricacion/bom_completa.csv`.
-
-Los códigos LCSC son los que usa `bom_jlcpcb.csv`. Revisar stock y que la ficha coincida antes de pedir.
 
 ## Módulos (se sueldan a mano)
 
@@ -14,46 +12,48 @@ Los códigos LCSC son los que usa `bom_jlcpcb.csv`. Revisar stock y que la ficha
 | U3 | 1 | **Cargador TP4056 con protección (DW01 + 8205A), USB-C, versión mini** | 15 × 19.5 mm; pads OUT−, B−, B+, OUT+ en el borde opuesto al USB | El de la foto `fotos/cargador-tp4056.jpg`. **No** sirve el de 26 × 17 mm (micro-USB, más largo) |
 | U2 | 1 | **"Multi-function Mini Boost" 5/8/9/12 V** (placa con pads A y B) | 11.4 × 22 mm, 4 pads IN+/IN−/OUT+/OUT− | El de `fotos/elevador-5v.jpg`. Dejar A y B **abiertos** = 5 V. Medir antes de conectar el PN5180 |
 | — | 1 | **Módulo PN5180** (placa azul "PN5180-NFC", 13 pines) | ~40 mm de ancho; pines 5V, 3.3V, RST, NSS, MOSI, MISO, SCK, BUSY, GND, GPIO, IRQ, AUX, REQ | Va en J2 y sobresale de la placa por arriba |
-| J3 | 1 | **Módulo de motor de vibración** de 4 pines (GND, LED, MOT, VCC) | 24 × 24 mm, header de 4 pines a 2.54 mm en un costado | El de `fotos/vibracion.webp`. Va acostado sobre la placa (ver Armado) |
+| J3 | 1 | **Módulo de motor de vibración** de 4 pines (GND, LED, MOT, VCC) | **24 × 26 mm** (26 a lo largo del header), header de 4 pines a 2.54 mm en un costado | El de `fotos/vibracion.webp`. Va acostado sobre la placa (ver Armado) |
 | — | 1 | **Batería LiPo 3.7 V 1000–1100 mAh** (tipo 503450 o 603450) con conector **JST-PH 2.0 mm** | ~50 × 34 × 5 mm | Va pegada detrás de la placa. Revisar la polaridad del cable (ver J1) |
 
 ## Componentes de la placa
 
 Todo se suelda a mano con cautín: la PCB se pide **sin montaje** (solo la placa, ~US$4 + envío).
-Las resistencias y condensadores 0805 tienen pads alargados ("HandSolder") para que sea fácil.
+Las resistencias y condensadores tienen pads alargados ("HandSolder") para que sea fácil.
 Con punta fina (≤ 1 mm), flux y estaño de 0.5–0.6 mm alcanza; una pinza ayuda con Q1 y los 0805.
 
-Los códigos LCSC sirven para comprar en lcsc.com (mínimos de 10–100 unidades, cuestan centavos).
-En AliExpress o en una tienda local sirve cualquier pieza con el mismo valor y encapsulado:
-un kit de resistencias 0805 y otro de condensadores 0805 cubre R1–R4 y C2–C5.
+Piezas elegidas en **Vistronica** (vistronica.com). Las resistencias y condensadores vienen en
+bolsas de 10: **una bolsa de cada uno alcanza para 3 placas**.
 
-| Ref | Cant. | Valor / pieza exacta | Encapsulado / medida | LCSC |
-|---|---|---|---|---|
-| Q1 | 1 | MOSFET canal P **AO3401A** (30 V, 4 A) | SOT-23 | C15127 |
-| R4 | 1 | Resistencia 100 kΩ 1 % | 0805 | C149504 |
-| R1 | 1 | Resistencia 10 kΩ 1 % | 0805 | C17414 |
-| R2, R3 | 2 | Resistencia 470 kΩ 1 % (divisor de batería, opcional) | 0805 | C17709 |
-| C2, C4 | 2 | Condensador 100 nF 50 V X7R | 0805 | C49678 |
-| C3, C5 | 2 | Condensador 10 µF 25 V X5R | 0805 | C15850 |
-| D1 | 1 | Diodo Schottky **B5819W** (40 V, 1 A) | SOD-123 | C8598 |
-| C1 | 1 | Electrolítico SMD **100 µF 10 V** (o 16 V) | **5 × 5.4 mm** (diámetro 5 mm, alto 5.4 mm) | C2891567 (verificar 5 × 5.4 mm) |
-| SW1 | 1 | Interruptor deslizante **SHOU HAN SK12D07VG4** (SPDT, lateral, THT) | 3 pines a **2.0 mm** + 2 patas de fijación | C393937 |
-| J1 | 1 | Conector **JST-PH B2B-PH-K-S** (2 pines, vertical, paso 2.0 mm) | THT | C131337 |
-| J2 | 1 | Header **hembra** 1x13, paso 2.54 mm, recto | THT | — |
-| — | 1 | Header **macho** 1x13, paso 2.54 mm, recto (para el PN5180, si no lo trae soldado) | THT | — |
-| J3 | 1 | Header **macho** 1x4, paso 2.54 mm, **recto** (normalmente viene con el módulo) | THT | — |
-| J5 | 1 | Header **macho** 1x3, paso 2.54 mm, recto | THT | — |
+| Ref | Por placa | Pieza | Encapsulado | Vistronica | Reemplazos que calzan |
+|---|---|---|---|---|---|
+| Q1 | 1 | MOSFET canal P **FDN340P** (20 V, 2 A) | SuperSOT-3 (= SOT-23) | VIS2885 | AO3401A, SI2301, IRLML6402 (SOT-23, canal P) |
+| D1 | 1 | Diodo Schottky **SS14** (40 V, 1 A) | SMA / DO-214AC | VIS3899 | SS12–SS16, SS24 (SMA) |
+| R1 | 1 | Resistencia 10 kΩ | **0603** (sirve 0805) | VIS2889 | 4.7k–47k |
+| R2, R3, R4 | 3 | Resistencia 100 kΩ | 0805 | VIS2906 | R2 = R3 cualquier par igual de 100k–1M; R4 47k–1M |
+| C2, C4 | 2 | Condensador cerámico 100 nF 50 V | 0805 | VIS3022 | 0603 también sirve |
+| C3, C5 | 2 | Condensador cerámico 10 µF 25 V | 0805 | VIS3246 | 4.7–22 µF, ≥ 10 V |
+| C1 | 1 | Electrolítico SMD **100 µF 16 V** | **6.3 × 5.4 mm** | VIS2993 | 47–220 µF ≥ 10 V, de 6.3 o 5 mm |
+| SW1 | 1 | Interruptor deslizante lateral **SK12F14-G4** | 3 pines a **3.0 mm** + 2 patas | (ficha Vistronica) | Otro lateral de 3 pines a 3 mm |
+| J1 | 1 | Conector **JST-PH 2.0 mm** 2 pines vertical, o los cables de la batería soldados directo | THT | — | — |
+| J2 | 1 | Header **hembra** 1x13, paso 2.54 mm | THT | — | — |
+| — | 1 | Header **macho** 1x13, 2.54 mm (para el PN5180, si no lo trae) | THT | — | — |
+| J3 | 1 | Header **macho** 1x4, 2.54 mm, recto (suele venir con el módulo) | THT | — | — |
+| J5 | — | Nada: se sueldan los cables de los botones directo en los agujeros | — | — | Header 1x3 si se prefiere |
+
+### Polaridad
+
+- **D1 (SS14):** la franja es el cátodo y va **hacia abajo**, del lado del interruptor.
+- **C1:** el "+" de la serigrafía va en el pad de abajo. El electrolítico marca el **negativo** (franja oscura en la tapa).
+- **Q1:** la pata que está sola va a la derecha. Confirmar en la hoja de datos del FDN340P: 1 compuerta, 2 fuente, 3 drenador.
 
 ### Sobre SW1
 
-La huella es la de KiCad `SW_Slide_SPDT_Angled_CK_OS102011MA1Q` (3 pines a 2.0 mm, palanca hacia el
-borde). El SK12D07VG4 tiene el mismo paso; cualquier interruptor "SK12D07" o "OS102011MA1Q" lateral
-de 3 pines a 2 mm también calza. Antes de pedir, comparar sus patas de fijación con la huella
-(en LCSC "Footprint" o con la impresión 1:1).
+Huella propia (`SW_SK12F14_G4`) hecha con la ficha de Vistronica: 3 pines a 3.0 mm y 2 patas de
+fijación a ±6.3 mm (agujeros ovalados con margen). **Comprobar con la impresión 1:1 antes de pedir**;
+si las patas no calzan, se cortan: los 3 pines bastan para sujetarlo.
 
-Ya **no** necesita aguantar la corriente del lector: SW1 solo prende y apaga **Q1** (AO3401A), que es
-el que deja pasar la batería al elevador. Por SW1 circulan unos pocos µA, así que cualquier
-interruptor de este tamaño sirve.
+SW1 no lleva la corriente del lector: solo prende y apaga **Q1**, que es el que deja pasar la
+batería al elevador. Por SW1 circulan unos pocos µA.
 
 ## Para la caja (no van en la placa)
 

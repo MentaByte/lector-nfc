@@ -12,9 +12,9 @@ La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño t
 - **U2** elevador: 4 pads (IN+, IN−, OUT+, OUT−) con medidas tomadas del módulo real.
 - **J1** JST-PH 2.0, 2 pines, con + y − marcados en serigrafía.
 - **SW1** interruptor deslizante lateral, en el borde.
-- **J3** módulo de vibración 24 × 24 mm montado sobre la placa con header 1x4 (GND, LED, MOT, VCC).
+- **J3** módulo de vibración 24 × 26 mm montado sobre la placa con header 1x4 (GND, LED, MOT, VCC).
 - **J5** header 1x3 para los botones de la caja (PLAY, GND, BTN2).
-- **Q1** AO3401A + **R4** 100k: SW1 solo maneja la compuerta.
+- **Q1** FDN340P + **R4** 100k: SW1 solo maneja la compuerta.
 - Pasivos 0805 (ver `conexiones.md`).
 
 ## Reglas

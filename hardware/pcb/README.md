@@ -1,6 +1,6 @@
 # PCB v1 del Lector Mágico
 
-PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 68 mm** donde se sueldan los módulos:
+PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 70 mm** donde se sueldan los módulos:
 XIAO ESP32-C3, cargador TP4056, elevador de 5 V, módulo de vibración y el lector PN5180 (por header). Sigue la
 especificación de `../pcb-prompt.md` y las medidas de `../medidas-modulos.md`.
 
@@ -35,7 +35,7 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Opción | Valor |
 |---|---|
 | Capas | 2 |
-| Dimensiones | 38 × 68 mm (las detecta del Gerber) |
+| Dimensiones | 38 × 70 mm (las detecta del Gerber) |
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
@@ -52,7 +52,7 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 | Borde superior | J2, header 1x13 del PN5180. El módulo sale hacia afuera: su antena no queda sobre la placa |
 | Arriba | C1/C2 junto al pin 5V del PN5180, R1 (pull-up de NSS), U2 (elevador) |
 | Borde izquierdo | SW1 (interruptor deslizante), D1, C3 |
-| Centro | J3: módulo de vibración 24 × 24 mm acostado sobre la placa |
+| Centro | J3: módulo de vibración 24 × 26 mm acostado sobre la placa |
 | Borde derecho | J1 (batería), J5 (botones de la caja: PLY, GND, BT2), Q1 + R4 (encendido) |
 | Borde inferior | U1 (XIAO, USB-C "PROG") y U3 (TP4056, USB-C "CARGA"), los dos USB en el mismo borde |
 
@@ -87,8 +87,8 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 - Módulo de vibración: acostado sobre su contorno en la placa, con el header 1x4 recto soldado en J3
   (doblado 90° o con el módulo apoyado de lado) y cinta doble faz de espuma debajo. El motor queda hacia arriba.
 - Botones: van en la caja, con cable a J5. Cada pulsador entre su pin (PLY o BT2) y GND.
-- SW1: SHOU HAN SK12D07VG4 (LCSC C393937), lateral, 3 pines a 2 mm. Solo maneja la compuerta de Q1
-  (AO3401A), que es el que conmuta la batería: por SW1 pasan unos µA.
+- SW1: SK12F14-G4 lateral, 3 pines a 3 mm. Solo maneja la compuerta de Q1 (FDN340P), que es el que
+  conmuta la batería: por SW1 pasan unos µA. Su huella sale de la ficha de Vistronica: comprobar con la impresión 1:1.
 - D1 permite usar el monitor serie con el lector encendido: ya no hace falta apagar SW1 para programar.
 
 ## Regenerar el diseño
