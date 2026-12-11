@@ -1,5 +1,5 @@
 ** Drc report for lector_magico.kicad_pcb **
-** Created on 2026-12-08 23:43:02 **
+** Created on 2026-12-11 15:12:50 **
 
 ** Found 17 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.

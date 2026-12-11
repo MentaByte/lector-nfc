@@ -400,7 +400,7 @@
     (descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor handsolder")
     (attr smd)
-    (fp_text reference "R3" (at 0 -1.65) (layer "F.SilkS") hide
+    (fp_text reference "R3" (at 2.7 0) (layer "F.SilkS")
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp e9b376e4-b263-4203-9c2e-3e859425c0a0)
     )
@@ -857,7 +857,7 @@
     (tags "capacitor handsolder")
     (property "LCSC" "C49678")
     (attr smd)
-    (fp_text reference "C4" (at 0 -1.68 90) (layer "F.SilkS") hide
+    (fp_text reference "C4" (at 0 2 180) (layer "F.SilkS")
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp a76bca81-2348-4c2a-b63c-e9ad8b6f40f0)
     )
@@ -931,7 +931,7 @@
     (descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor handsolder")
     (attr smd)
-    (fp_text reference "R2" (at 0 -1.65) (layer "F.SilkS") hide
+    (fp_text reference "R2" (at -2.6 0) (layer "F.SilkS")
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp ae24fb3b-b8d7-4d3e-b8ee-611885cde90a)
     )
@@ -1173,7 +1173,7 @@
     (tags "resistor handsolder")
     (property "LCSC" "C149504")
     (attr smd)
-    (fp_text reference "R4" (at 0 -1.65 90) (layer "F.SilkS") hide
+    (fp_text reference "R4" (at 3 0 180) (layer "F.SilkS")
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp 0b777720-23c2-405d-a85f-d7043d080ebf)
     )
