@@ -32,6 +32,13 @@ def main(pcb, rep):
                 if t.GetClass() == "PCB_VIA" and abs(t.GetPosition().x - x) < 2000 and abs(t.GetPosition().y - y) < 2000:
                     b.Remove(t)
                     cambios += 1
+        # Vías de GND demasiado cerca de otro agujero: sobran (el plano ya une las dos caras)
+        for m in re.finditer(r"\[hole_near_hole\].*?\n.*?\n\s*@\(([\d.]+) mm, ([\d.]+) mm\): Via \[GND\]", txt):
+            x, y = pcbnew.FromMM(float(m.group(1))), pcbnew.FromMM(float(m.group(2)))
+            for t in list(b.GetTracks()):
+                if t.GetClass() == "PCB_VIA" and t.GetNetname() == "GND" and abs(t.GetPosition().x - x) < 2000 and abs(t.GetPosition().y - y) < 2000:
+                    b.Remove(t)
+                    cambios += 1
         if not cambios:
             break
     b.Save(pcb)

@@ -2,7 +2,7 @@
 
 > **Diseño hecho:** ver `hardware/pcb/`. Las medidas pendientes se tomaron de los módulos reales
 > (`hardware/medidas-modulos.md`). Cambios respecto a este texto: J3 es 1x4 (GND, LED, MOT, VCC),
-> J1 es JST-PH vertical, no hay J4 (sin LED WS2812; D5 queda libre), la placa quedó de 38 × 70 mm con 3 agujeros
+> J1 es JST-PH vertical, no hay J4 (sin LED WS2812; D5 queda libre), la placa quedó de 38 × 72.5 mm con 3 agujeros
 > y el PN5180 va en línea, saliendo de la placa. El módulo de vibración va montado sobre la placa; los botones
 > no van en la placa sino en la caja, por cable a J5 (1x3: PLAY, GND, BTN2). SW1 no corta la corriente: maneja
 > la compuerta de Q1 (FDN340P, canal P) con R4 de 100k, así que VOUT → Q1 → VSYS.

@@ -6,7 +6,7 @@ Coordenadas de PCB en mm con origen en la esquina superior izquierda de la placa
 """
 
 ORIGEN = (100.0, 100.0)
-ANCHO, ALTO = 38.0, 70.0
+ANCHO, ALTO = 38.0, 72.5
 
 # Redes de potencia (pistas anchas)
 POTENCIA = ["VBAT", "VOUT", "VSYS", "+5V", "5V_XIAO", "GND"]
@@ -31,12 +31,12 @@ COMP = {
                      "7": ("D6", "BTN2"), "8": ("D7", "BTN1"), "9": ("D8", "SPI_SCK"),
                      "10": ("D9", "SPI_MISO"), "11": ("D10", "SPI_MOSI"), "12": ("3V3", "+3V3"),
                      "13": ("GND", "GND"), "14": ("5V", "5V_XIAO")},
-               sch=(150, 100), pcb=(10.4, 59.5, 180)),
+               sch=(150, 100), pcb=(10.4, 62.0, 180)),
     "U3": dict(sym="mod", val="TP4056 USB-C", fp=f"{KL}:TP4056_USBC_MINI",
                desc="Modulo cargador TP4056 + proteccion DW01, USB-C (15 x 19.5 mm)",
                pins={"1": ("OUT+", "VOUT"), "2": ("B+", "VBAT"), "3": ("B-", "GND"),
                      "4": ("OUT-", "GND"), "5": ("IN+", None), "6": ("IN-", None)},
-               sch=(45, 50), pcb=(29.0, 60.25, 180)),
+               sch=(45, 50), pcb=(29.0, 62.75, 180)),
     "U2": dict(sym="mod", val="Boost 5V", fp=f"{KL}:BOOST_MINI_5V",
                desc="Modulo elevador Multi-function Mini Boost configurado en 5 V (pads A y B abiertos)",
                pins={"1": ("IN+", "VSYS"), "2": ("IN-", "GND"), "3": ("OUT+", "+5V"), "4": ("OUT-", "GND")},
@@ -80,7 +80,7 @@ COMP = {
     "R1": dict(sym="res", val="20k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 20 kOhm 1206 (pull-up de NSS)",
                pins={"1": ("1", "+3V3"), "2": ("2", "PN_NSS")},
-               sch=(195, 75), pcb=(14.5, 6.2, 0)),
+               sch=(195, 75), pcb=(15.0, 6.2, 0)),
     "R2": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (divisor de bateria)",
                pins={"1": ("1", "VSYS"), "2": ("2", "VBAT_SENSE")},
@@ -92,19 +92,19 @@ COMP = {
     "C1": dict(sym="cpol", val="100uF 16V", fp="Capacitor_SMD:CP_Elec_6.3x5.4",
                desc="Condensador electrolitico SMD 100 uF 16 V, 6.3 x 5.4 mm (picos del PN5180)",
                pins={"1": ("+", "+5V"), "2": ("-", "GND")},
-               sch=(195, 50), pcb=(8.7, 11.3, 90)),
-    "C2": dict(sym="cap", val="100nF", fp="Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
-               desc="Condensador 100 nF 1206",
+               sch=(195, 50), pcb=(8.7, 12.0, 90)),
+    "C2": dict(sym="cap", val="100nF", fp="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+               desc="Condensador ceramico 100 nF (104) de patitas, paso 5 mm",
                pins={"1": ("1", "+5V"), "2": ("2", "GND")},
-               sch=(210, 50), pcb=(7.6, 5.3, 0)),
+               sch=(210, 50), pcb=(6.2, 5.6, 0)),
     "C3": dict(sym="cpol", val="4.7uF 16V", fp="Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder",
                desc="Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",
                pins={"1": ("+", "+3V3"), "2": ("-", "GND")},
                sch=(180, 140), pcb=(3.0, 41.0, 90)),
-    "C4": dict(sym="cap", val="100nF", fp="Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
-               desc="Condensador 100 nF 1206 (filtro de VBAT_SENSE)",
+    "C4": dict(sym="cap", val="100nF", fp="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+               desc="Condensador ceramico 100 nF (104) de patitas, paso 5 mm (filtro de VBAT_SENSE)",
                pins={"1": ("1", "VBAT_SENSE"), "2": ("2", "GND")},
-               sch=(130, 160), pcb=(3.0, 46.0, 90)),
+               sch=(130, 160), pcb=(3.0, 49.7, 90)),
     "C5": dict(sym="cpol", val="4.7uF 16V", fp="Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder",
                desc="Tantalio 4.7 uF 16 V, 1206 / caso A (entrada del elevador)",
                pins={"1": ("+", "VSYS"), "2": ("-", "GND")},
@@ -113,14 +113,14 @@ COMP = {
 
 # Posición de las referencias en serigrafía (x, y, rot); None = ocultar
 REFPOS = {
-    "C2": (11.1, 5.3, 0), "SW1": None, "C3": (5.3, 41.0, 90), "D1": (2.6, 9.8, 0),
-    "J3": (8.5, 46.6, 0), "R2": (19.9, 7.9, 0), "R3": (32.3, 7.9, 0), "C4": (5.3, 46.0, 90), "J1": None,
+    "C2": (8.7, 5.6, 0), "SW1": None, "C3": (5.3, 41.0, 90), "D1": (2.6, 9.8, 0),
+    "J3": (8.5, 46.6, 0), "R2": (19.9, 7.9, 0), "R3": (32.3, 7.9, 0), "C4": (5.3, 47.2, 90), "J1": None,
     "C5": (36.4, 16.1, 90), "J5": None, "Q1": (32.8, 45.9, 0), "R4": (36.5, 40.1, 90),
-    "R1": (14.5, 8.3, 0), "C1": (4.4, 10.4, 90),
+    "R1": (15.0, 8.3, 0), "C1": (4.4, 10.4, 90),
 }
 
 # Zonas sin vías de unión (bajo la XIAO y bajo los textos de la cara inferior)
-SIN_COSTURAS = [(1.0, 48.5, 19.8, 70.0)] + [(3.0, y - 1.0, 35.0, y + 1.0) for y in (54.0, 56.2, 59.0, 60.5, 63.0, 64.5)]
+SIN_COSTURAS = [(1.0, 51.0, 19.8, 72.5)] + [(3.0, y - 1.0, 35.0, y + 1.0) for y in (56.5, 58.7, 61.5, 63.0, 65.5, 67.0)]
 
 # Piezas solo de PCB: agujeros de montaje M2
 AGUJEROS = [(2.6, 6.8), (35.4, 6.8), (2.6, 36.0)]

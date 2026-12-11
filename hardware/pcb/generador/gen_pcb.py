@@ -153,13 +153,13 @@ def construir(proj):
 
 def serigrafia(board):
     # Textos de serigrafía (capa superior)
-    silk(board, "PN5180", 19.5, 5.6, 0.9, bold=True)
+    silk(board, "PN5180", 20.0, 5.6, 0.9, bold=True)
     silk(board, "U2: SOLO 5 V", 26.8, 6.0, 0.8, bold=True)
     silk(board, "5V", 3.76, 4.7, 1.0)
     silk(board, "GND", 24.08, 4.7, 1.0)
     silk(board, "REQ", 34.24, 4.7, 1.0)
-    silk(board, "PROG", 10.4, 68.6, 1.0, bold=True)
-    silk(board, "CARGA", 29.0, 68.6, 1.0, bold=True)
+    silk(board, "PROG", 10.4, 71.1, 1.0, bold=True)
+    silk(board, "CARGA", 29.0, 71.1, 1.0, bold=True)
     silk(board, "ON", 3.2, 34.2, 1.0, bold=True)
     silk(board, "OFF", 7.6, 19.4, 1.0, bold=True)
     silk(board, "+ BAT -", 31.6, 25.1, 0.8, rot=90, bold=True)
@@ -167,12 +167,12 @@ def serigrafia(board):
         silk(board, nm, 36.0, 30.6 + 2.54 * k, 1.0)
     silk(board, "BOTONES", 33.0, 38.4, 0.8)
     # Capa inferior
-    silk(board, "LECTOR MAGICO v1", 19.0, 54.0, 1.2, layer=pcbnew.B_SilkS, bold=True)
-    silk(board, "MentaByte / lector-nfc", 19.0, 56.2, 0.8, layer=pcbnew.B_SilkS)
-    silk(board, "U2: SOLO 5 V (pads A y B abiertos)", 19.0, 59.0, 0.8, layer=pcbnew.B_SilkS)
-    silk(board, "verificar antes de conectar el PN5180", 19.0, 60.5, 0.8, layer=pcbnew.B_SilkS)
-    silk(board, "Cortar al ras los pines THT", 19.0, 63.0, 0.8, layer=pcbnew.B_SilkS)
-    silk(board, "(bateria pegada atras)", 19.0, 64.5, 0.8, layer=pcbnew.B_SilkS)
+    silk(board, "LECTOR MAGICO v1", 19.0, 56.5, 1.2, layer=pcbnew.B_SilkS, bold=True)
+    silk(board, "MentaByte / lector-nfc", 19.0, 58.7, 0.8, layer=pcbnew.B_SilkS)
+    silk(board, "U2: SOLO 5 V (pads A y B abiertos)", 19.0, 61.5, 0.8, layer=pcbnew.B_SilkS)
+    silk(board, "verificar antes de conectar el PN5180", 19.0, 63.0, 0.8, layer=pcbnew.B_SilkS)
+    silk(board, "Cortar al ras los pines THT", 19.0, 65.5, 0.8, layer=pcbnew.B_SilkS)
+    silk(board, "(bateria pegada atras)", 19.0, 67.0, 0.8, layer=pcbnew.B_SilkS)
 
 
 if __name__ == "__main__":

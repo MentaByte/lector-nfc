@@ -1,6 +1,6 @@
 # PCB v1 del Lector Mágico
 
-PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 70 mm** donde se sueldan los módulos:
+PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 72.5 mm** donde se sueldan los módulos:
 XIAO ESP32-C3, cargador TP4056, elevador de 5 V, módulo de vibración y el lector PN5180 (por header). Sigue la
 especificación de `../pcb-prompt.md` y las medidas de `../medidas-modulos.md`.
 
@@ -35,7 +35,7 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Opción | Valor |
 |---|---|
 | Capas | 2 |
-| Dimensiones | 38 × 70 mm (las detecta del Gerber) |
+| Dimensiones | 38 × 72.5 mm (las detecta del Gerber) |
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |

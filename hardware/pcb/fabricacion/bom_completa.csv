@@ -14,8 +14,8 @@ R1,20k,Resistencia 20 kOhm 1206 (pull-up de NSS),Resistor_SMD:R_1206_3216Metric_
 R2,150k,Resistencia 150 kOhm 1206 (divisor de bateria),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
 R3,150k,Resistencia 150 kOhm 1206 (divisor de bateria),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
 C1,100uF 16V,"Condensador electrolitico SMD 100 uF 16 V, 6.3 x 5.4 mm (picos del PN5180)",Capacitor_SMD:CP_Elec_6.3x5.4,,A mano
-C2,100nF,Condensador 100 nF 1206,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,A mano
+C2,100nF,"Condensador ceramico 100 nF (104) de patitas, paso 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,,A mano
 C3,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
-C4,100nF,Condensador 100 nF 1206 (filtro de VBAT_SENSE),Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,A mano
+C4,100nF,"Condensador ceramico 100 nF (104) de patitas, paso 5 mm (filtro de VBAT_SENSE)",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,,A mano
 C5,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (entrada del elevador)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
 H1-H3,M2,Agujero de montaje 2.2 mm (3),MountingHole_2.2mm_M2,,-

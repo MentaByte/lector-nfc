@@ -1,6 +1,6 @@
 # Lista de materiales
 
-Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **38 × 70 mm**. Las medidas de cada
+Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **38 × 72.5 mm**. Las medidas de cada
 pieza son las que espera su huella: si se compra otra variante, comparar con la columna "Medida".
 La lista por referencia también está en `pcb/fabricacion/bom_completa.csv`.
 
@@ -18,7 +18,9 @@ La lista por referencia también está en `pcb/fabricacion/bom_completa.csv`.
 ## Componentes de la placa
 
 Todo se suelda a mano con cautín: la PCB se pide **sin montaje** (solo la placa, ~US$4 + envío).
-Resistencias y condensadores en tamaño **1206** (3.2 × 1.6 mm) con pads alargados ("HandSolder").
+Resistencias y condensadores en tamaño **1206** (3.2 × 1.6 mm) con pads alargados ("HandSolder");
+C2 y C4 son de patitas. Todo está en stock en Vistronica (sin importación). Q1 es la única pieza
+pequeña: Vistronica no tiene un MOSFET canal P más grande que encienda con los 3–4.2 V de la batería.
 Con punta fina (≤ 1 mm), flux y estaño de 0.5–0.6 mm alcanza; una pinza ayuda con Q1.
 
 Piezas elegidas en **Vistronica** (vistronica.com), revisadas en su sitio en diciembre de 2026. Las
@@ -31,7 +33,7 @@ El stock cambia: si algo está agotado, la última columna dice qué otros valor
 | D1 | 1 | Diodo Schottky **SS14** (40 V, 1 A) | SMA / DO-214AC | VIS3899 | SS12–SS16, SS24 (SMA) |
 | R1 | 1 | Resistencia 20 kΩ 1/4 W | **1206** | VIS4101 | 10k (VIS3232) o cualquier valor de 4.7k a 47k |
 | R2, R3, R4 | 3 | Resistencia 150 kΩ 1/4 W | **1206** | VIS2941 | R2 = R3 cualquier par igual de 100k–1M; R4 47k–1M (680k VIS2926, 1M VIS2925) |
-| C2, C4 | 2 | Condensador cerámico 100 nF (450 V X7R) | **1206** | VIS3026 | Cualquier 100 nF 1206 de ≥ 16 V. La ficha decía entrega en ~20 días hábiles |
+| C2, C4 | 2 | Condensador cerámico **104** (100 nF 50 V) **de patitas** | THT, paso 5 mm (si las patas vienen a 2.5 mm, se abren) | VIS3078 | Cualquier 100 nF de patitas |
 | C3, C5 | 2 | Condensador de **tantalio** 4.7 µF 16 V | **1206 / caso A** (3216) | VIS4516 | 4.7 µF 25 V caso A (VIS4522), o 10 µF 1206 de ≥ 10 V |
 | C1 | 1 | Electrolítico SMD **100 µF 16 V** | **6.3 × 5.4 mm** | VIS2993 | 47–220 µF ≥ 10 V, de 6.3 o 5 mm |
 | SW1 | 1 | Interruptor deslizante lateral **SK12F14-G4** | 3 pines a **3.0 mm** + 2 patas | (ficha Vistronica) | Otro lateral de 3 pines a 3 mm |
