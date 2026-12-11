@@ -18,20 +18,21 @@ La lista por referencia también está en `pcb/fabricacion/bom_completa.csv`.
 ## Componentes de la placa
 
 Todo se suelda a mano con cautín: la PCB se pide **sin montaje** (solo la placa, ~US$4 + envío).
-Las resistencias y condensadores tienen pads alargados ("HandSolder") para que sea fácil.
-Con punta fina (≤ 1 mm), flux y estaño de 0.5–0.6 mm alcanza; una pinza ayuda con Q1 y los 0805.
+Resistencias y condensadores en tamaño **1206** (3.2 × 1.6 mm) con pads alargados ("HandSolder").
+Con punta fina (≤ 1 mm), flux y estaño de 0.5–0.6 mm alcanza; una pinza ayuda con Q1.
 
-Piezas elegidas en **Vistronica** (vistronica.com). Las resistencias y condensadores vienen en
-bolsas de 10: **una bolsa de cada uno alcanza para 3 placas**.
+Piezas elegidas en **Vistronica** (vistronica.com), revisadas en su sitio en diciembre de 2026. Las
+resistencias y condensadores vienen en bolsas de 10: **una bolsa de cada uno alcanza para 3 placas**.
+El stock cambia: si algo está agotado, la última columna dice qué otros valores sirven.
 
 | Ref | Por placa | Pieza | Encapsulado | Vistronica | Reemplazos que calzan |
 |---|---|---|---|---|---|
 | Q1 | 1 | MOSFET canal P **FDN340P** (20 V, 2 A) | SuperSOT-3 (= SOT-23) | VIS2885 | AO3401A, SI2301, IRLML6402 (SOT-23, canal P) |
 | D1 | 1 | Diodo Schottky **SS14** (40 V, 1 A) | SMA / DO-214AC | VIS3899 | SS12–SS16, SS24 (SMA) |
-| R1 | 1 | Resistencia 10 kΩ | **0603** (sirve 0805) | VIS2889 | 4.7k–47k |
-| R2, R3, R4 | 3 | Resistencia 100 kΩ | 0805 | VIS2906 | R2 = R3 cualquier par igual de 100k–1M; R4 47k–1M |
-| C2, C4 | 2 | Condensador cerámico 100 nF 50 V | 0805 | VIS3022 | 0603 también sirve |
-| C3, C5 | 2 | Condensador cerámico 10 µF 25 V | 0805 | VIS3246 | 4.7–22 µF, ≥ 10 V |
+| R1 | 1 | Resistencia 20 kΩ 1/4 W | **1206** | VIS4101 | 10k (VIS3232) o cualquier valor de 4.7k a 47k |
+| R2, R3, R4 | 3 | Resistencia 150 kΩ 1/4 W | **1206** | VIS2941 | R2 = R3 cualquier par igual de 100k–1M; R4 47k–1M (680k VIS2926, 1M VIS2925) |
+| C2, C4 | 2 | Condensador cerámico 100 nF (450 V X7R) | **1206** | VIS3026 | Cualquier 100 nF 1206 de ≥ 16 V. La ficha decía entrega en ~20 días hábiles |
+| C3, C5 | 2 | Condensador de **tantalio** 4.7 µF 16 V | **1206 / caso A** (3216) | VIS4516 | 4.7 µF 25 V caso A (VIS4522), o 10 µF 1206 de ≥ 10 V |
 | C1 | 1 | Electrolítico SMD **100 µF 16 V** | **6.3 × 5.4 mm** | VIS2993 | 47–220 µF ≥ 10 V, de 6.3 o 5 mm |
 | SW1 | 1 | Interruptor deslizante lateral **SK12F14-G4** | 3 pines a **3.0 mm** + 2 patas | (ficha Vistronica) | Otro lateral de 3 pines a 3 mm |
 | J1 | 1 | Conector **JST-PH 2.0 mm** 2 pines vertical, o los cables de la batería soldados directo | THT | — | — |
@@ -44,6 +45,8 @@ bolsas de 10: **una bolsa de cada uno alcanza para 3 placas**.
 
 - **D1 (SS14):** la franja es el cátodo y va **hacia abajo**, del lado del interruptor.
 - **C1:** el "+" de la serigrafía va en el pad de abajo. El electrolítico marca el **negativo** (franja oscura en la tapa).
+- **C3 y C5 (tantalio):** al revés que el electrolítico, la franja del tantalio marca el **positivo**.
+  En los dos el positivo va **abajo** (lado marcado en la serigrafía). Al revés se dañan.
 - **Q1:** la pata que está sola va a la derecha. Confirmar en la hoja de datos del FDN340P: 1 compuerta, 2 fuente, 3 drenador.
 
 ### Sobre SW1

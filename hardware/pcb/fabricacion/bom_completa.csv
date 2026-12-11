@@ -5,17 +5,17 @@ U2,Boost 5V,Modulo elevador Multi-function Mini Boost configurado en 5 V (pads A
 J1,BATERIA,"Conector JST-PH 2.0 mm, 2 pines, vertical (bateria LiPo 1000-1100 mAh)",Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,,A mano
 SW1,SK12F14-G4,Interruptor deslizante SPDT lateral THT SK12F14-G4 (3 pines a 3 mm); solo maneja la compuerta de Q1,lector_magico:SW_SK12F14_G4,,A mano
 Q1,FDN340P,"MOSFET canal P 20 V 2 A, SuperSOT-3/SOT-23 (FDN340P; sirve AO3401A) (interruptor de encendido)",Package_TO_SOT_SMD:SOT-23,,A mano
-R4,100k,Resistencia 100 kOhm 0805 (mantiene Q1 apagado),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C149504,A mano
+R4,150k,Resistencia 150 kOhm 1206 (mantiene Q1 apagado),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
 D1,SS14,"Diodo Schottky 40 V 1 A, SMA / DO-214AC (SS14)",Diode_SMD:D_SMA,,A mano
 J2,PN5180,"Header hembra 1x13, 2.54 mm, para el modulo PN5180",Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical,,A mano
 J3,VIBRACION,"Modulo de vibracion 24x26 mm montado plano con header 1x4 (GND, LED, MOT, VCC)",lector_magico:VIBRACION_MODULO,,A mano
 J5,BOTONES,"Header 1x3, 2.54 mm, botones de la caja (PLAY a GND, BTN2 a GND)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,,A mano
-R1,10k,Resistencia 10 kOhm 0603 (pull-up de NSS),Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,A mano
-R2,100k,Resistencia 100 kOhm 0805 (divisor de bateria),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,A mano
-R3,100k,Resistencia 100 kOhm 0805 (divisor de bateria),Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,A mano
+R1,20k,Resistencia 20 kOhm 1206 (pull-up de NSS),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
+R2,150k,Resistencia 150 kOhm 1206 (divisor de bateria),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
+R3,150k,Resistencia 150 kOhm 1206 (divisor de bateria),Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,A mano
 C1,100uF 16V,"Condensador electrolitico SMD 100 uF 16 V, 6.3 x 5.4 mm (picos del PN5180)",Capacitor_SMD:CP_Elec_6.3x5.4,,A mano
-C2,100nF,Condensador 100 nF 0805,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C49678,A mano
-C3,10uF,Condensador 10 uF 0805 (desacople 3V3),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C15850,A mano
-C4,100nF,Condensador 100 nF 0805 (filtro de VBAT_SENSE),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C49678,A mano
-C5,10uF,Condensador 10 uF 0805 (entrada del elevador),Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C15850,A mano
+C2,100nF,Condensador 100 nF 1206,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,A mano
+C3,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
+C4,100nF,Condensador 100 nF 1206 (filtro de VBAT_SENSE),Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,A mano
+C5,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (entrada del elevador)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
 H1-H3,M2,Agujero de montaje 2.2 mm (3),MountingHole_2.2mm_M2,,-

@@ -77,10 +77,11 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 
 - La batería va pegada atrás: **cortar al ras los pines THT** y poner cinta kapton o espuma entre la
   placa y la batería.
-- Orden sugerido: primero los SMD chicos (Q1, D1, R1–R4, C2–C5), después C1, SW1, J1 y los headers,
+- Orden sugerido: primero los SMD (Q1, D1, R1–R4 y C2–C5 en 1206), después C1, SW1, J1 y los headers,
   y al final los módulos. Con flux: estañar un pad, fijar la pieza, soldar el otro lado y repasar el primero.
 - Polaridad: **D1** con la franja (cátodo) hacia abajo, del lado de SW1/C3; **C1** con el "+" de la
-  serigrafía en el pad de abajo (el electrolítico tiene marcado el **negativo**); **Q1** con el pin solo a la derecha.
+  serigrafía en el pad de abajo (el electrolítico tiene marcado el **negativo**); **C3 y C5** (tantalio) con la franja, que en el
+  tantalio marca el **positivo**, hacia abajo; **Q1** con el pin solo a la derecha.
 - XIAO: soldar por los pines castellados (pads alargados hacia afuera).
 - TP4056 y elevador: un trozo de pin (o alambre) por cada agujero del módulo y de la placa.
 - PN5180: header macho en el módulo y hembra en J2, o soldado directo con pines para que quede más bajo.
