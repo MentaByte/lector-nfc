@@ -1,6 +1,6 @@
 # PCB v1 del Lector Mágico
 
-PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 72.5 mm** donde se sueldan los módulos:
+PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **47 × 75.5 mm** donde se sueldan los módulos:
 XIAO ESP32-C3, cargador TP4056, elevador de 5 V, módulo de vibración y el lector PN5180 (por header). Sigue la
 especificación de `../pcb-prompt.md` y las medidas de `../medidas-modulos.md`.
 
@@ -35,7 +35,7 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Opción | Valor |
 |---|---|
 | Capas | 2 |
-| Dimensiones | 38 × 72.5 mm (las detecta del Gerber) |
+| Dimensiones | 47 × 75.5 mm (las detecta del Gerber) |
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
@@ -61,8 +61,11 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 - Vías de 0.5 mm de taladro (0.9 mm de diámetro; 1.0 mm en potencia): cumplen la regla por defecto
   de EasyEDA (taladro ≥ 0.5 mm) y el proceso estándar de JLCPCB sin costo extra. Van tapadas por la máscara.
 - 3 agujeros M2 (dos arriba, uno a la izquierda).
-- Serigrafía: pines de los headers, polaridad de la batería, ON/OFF, PROG, CARGA y
-  "U2: SOLO 5 V". Atrás: aviso de los pads A/B del elevador y de cortar los pines THT.
+- Serigrafía con letra de **2 mm de alto y trazo de 0.33 mm** (reglas de JLCPCB: alto ≥ 1 mm, trazo
+  ≥ 0.15 mm, proporción 1:6 y 0.15 mm de separación a los pads; aquí se dejan ≥ 0.25 mm). Arriba:
+  referencias de las piezas sueltas (C1–C5, R1–R4, D1, Q1, U1, U3), pines de los headers, polaridad de
+  la batería y ON/OFF; ningún texto queda debajo de un módulo. Atrás: PROG y CARGA junto a los USB,
+  aviso "U2: SOLO 5V", pads A/B del elevador y cortar los pines THT. `generador/rotulos.py` los coloca.
 
 ## Antes de fabricar
 

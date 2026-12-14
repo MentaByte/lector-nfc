@@ -1,6 +1,6 @@
 # Lista de materiales
 
-Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **38 × 72.5 mm**. Las medidas de cada
+Todo lo que hay que comprar para armar la PCB v1 (`pcb/`) de **47 × 75.5 mm**. Las medidas de cada
 pieza son las que espera su huella: si se compra otra variante, comparar con la columna "Medida".
 La lista por referencia también está en `pcb/fabricacion/bom_completa.csv`.
 

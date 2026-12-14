@@ -6,7 +6,7 @@ Coordenadas de PCB en mm con origen en la esquina superior izquierda de la placa
 """
 
 ORIGEN = (100.0, 100.0)
-ANCHO, ALTO = 38.0, 72.5
+ANCHO, ALTO = 47.0, 75.5
 
 # Redes de potencia (pistas anchas)
 POTENCIA = ["VBAT", "VOUT", "VSYS", "+5V", "5V_XIAO", "GND"]
@@ -31,36 +31,36 @@ COMP = {
                      "7": ("D6", "BTN2"), "8": ("D7", "BTN1"), "9": ("D8", "SPI_SCK"),
                      "10": ("D9", "SPI_MISO"), "11": ("D10", "SPI_MOSI"), "12": ("3V3", "+3V3"),
                      "13": ("GND", "GND"), "14": ("5V", "5V_XIAO")},
-               sch=(150, 100), pcb=(10.4, 62.0, 180)),
+               sch=(150, 100), pcb=(10.4, 65, 180)),
     "U3": dict(sym="mod", val="TP4056 USB-C", fp=f"{KL}:TP4056_USBC_MINI",
                desc="Modulo cargador TP4056 + proteccion DW01, USB-C (15 x 19.5 mm)",
                pins={"1": ("OUT+", "VOUT"), "2": ("B+", "VBAT"), "3": ("B-", "GND"),
                      "4": ("OUT-", "GND"), "5": ("IN+", None), "6": ("IN-", None)},
-               sch=(45, 50), pcb=(29.0, 62.75, 180)),
+               sch=(45, 50), pcb=(32.0, 65.75, 180)),
     "U2": dict(sym="mod", val="Boost 5V", fp=f"{KL}:BOOST_MINI_5V",
                desc="Modulo elevador Multi-function Mini Boost configurado en 5 V (pads A y B abiertos)",
                pins={"1": ("IN+", "VSYS"), "2": ("IN-", "GND"), "3": ("OUT+", "+5V"), "4": ("OUT-", "GND")},
-               sch=(125, 50), pcb=(23.8, 15.4, 270)),
+               sch=(125, 50), pcb=(26.8, 18.4, 270)),
     "J1": dict(sym="conn", val="BATERIA", fp="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
                desc="Conector JST-PH 2.0 mm, 2 pines, vertical (bateria LiPo 1000-1100 mAh)",
                pins={"1": ("+", "VBAT"), "2": ("-", "GND")},
-               sch=(20, 50), pcb=(34.6, 26.1, 90)),
+               sch=(20, 50), pcb=(37.6, 29.1, 90)),
     "SW1": dict(sym="spdt", val="SK12F14-G4", fp=f"{KL}:SW_SK12F14_G4",
                 desc="Interruptor deslizante SPDT lateral THT SK12F14-G4 (3 pines a 3 mm); solo maneja la compuerta de Q1",
                 pins={"1": ("ON", "GND"), "2": ("COM", "GATE"), "3": ("OFF", None)},
-                sch=(85, 50), pcb=(2.85, 25.6, 90)),
+                sch=(85, 50), pcb=(2.85, 28.6, 90)),
     "Q1": dict(sym="pmos", val="FDN340P", fp="Package_TO_SOT_SMD:SOT-23",
                desc="MOSFET canal P 20 V 2 A, SuperSOT-3/SOT-23 (FDN340P; sirve AO3401A) (interruptor de encendido)",
                pins={"1": ("G", "GATE"), "2": ("S", "VOUT"), "3": ("D", "VSYS")},
-               sch=(96, 70), pcb=(32.8, 43.6, 0)),
+               sch=(96, 70), pcb=(35.8, 46.6, 0)),
     "R4": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (mantiene Q1 apagado)",
                pins={"1": ("1", "VOUT"), "2": ("2", "GATE")},
-               sch=(80, 75), pcb=(36.5, 43.6, 90)),
+               sch=(80, 75), pcb=(39.5, 46.6, 90)),
     "D1": dict(sym="diode", val="SS14", fp="Diode_SMD:D_SMA",
                desc="Diodo Schottky 40 V 1 A, SMA / DO-214AC (SS14)",
                pins={"1": ("K", "5V_XIAO"), "2": ("A", "+5V")},
-               sch=(165, 50), pcb=(2.6, 14.0, 90)),
+               sch=(165, 50), pcb=(2.6, 17, 90)),
     "J2": dict(sym="mod", val="PN5180", fp="Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical",
                desc="Header hembra 1x13, 2.54 mm, para el modulo PN5180",
                pins={"1": ("+5V", "+5V"), "2": ("+3.3V", "+3V3"), "3": ("RST", "PN_RST"),
@@ -71,44 +71,44 @@ COMP = {
     "J3": dict(sym="conn", val="VIBRACION", fp=f"{KL}:VIBRACION_MODULO",
                desc="Modulo de vibracion 24x26 mm montado plano con header 1x4 (GND, LED, MOT, VCC)",
                pins={"1": ("GND", "GND"), "2": ("LED", None), "3": ("MOT", "VIBE"), "4": ("VCC", "+3V3")},
-               sch=(225, 145), pcb=(18.2, 35.0, 0)),
+               sch=(225, 145), pcb=(21.2, 38, 0)),
     "J5": dict(sym="conn", val="BOTONES", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
                desc="Header 1x3, 2.54 mm, botones de la caja (PLAY a GND, BTN2 a GND)",
                pins={"1": ("PLAY", "BTN1"), "2": ("GND", "GND"), "3": ("BTN2", "BTN2")},
-               sch=(225, 170), pcb=(33.0, 30.6, 0)),
+               sch=(225, 170), pcb=(36.0, 33.6, 0)),
 
     "R1": dict(sym="res", val="20k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 20 kOhm 1206 (pull-up de NSS)",
                pins={"1": ("1", "+3V3"), "2": ("2", "PN_NSS")},
-               sch=(195, 75), pcb=(15.0, 6.2, 0)),
+               sch=(195, 75), pcb=(21.0, 9.2, 0)),
     "R2": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (divisor de bateria)",
                pins={"1": ("1", "VSYS"), "2": ("2", "VBAT_SENSE")},
-               sch=(110, 140), pcb=(23.6, 7.9, 0)),
+               sch=(110, 140), pcb=(26.6, 10.9, 0)),
     "R3": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (divisor de bateria)",
                pins={"1": ("1", "VBAT_SENSE"), "2": ("2", "GND")},
-               sch=(110, 160), pcb=(28.6, 7.9, 0)),
+               sch=(110, 160), pcb=(31.6, 10.9, 0)),
     "C1": dict(sym="cpol", val="100uF 16V", fp="Capacitor_SMD:CP_Elec_6.3x5.4",
                desc="Condensador electrolitico SMD 100 uF 16 V, 6.3 x 5.4 mm (picos del PN5180)",
                pins={"1": ("+", "+5V"), "2": ("-", "GND")},
-               sch=(195, 50), pcb=(8.7, 12.0, 90)),
+               sch=(195, 50), pcb=(11.7, 15, 90)),
     "C2": dict(sym="cap", val="100nF", fp="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
                desc="Condensador ceramico 100 nF (104) de patitas, paso 5 mm",
                pins={"1": ("1", "+5V"), "2": ("2", "GND")},
-               sch=(210, 50), pcb=(6.2, 5.6, 0)),
+               sch=(210, 50), pcb=(6.2, 8.6, 0)),
     "C3": dict(sym="cpol", val="4.7uF 16V", fp="Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder",
                desc="Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",
                pins={"1": ("+", "+3V3"), "2": ("-", "GND")},
-               sch=(180, 140), pcb=(3.0, 41.0, 90)),
+               sch=(180, 140), pcb=(3.0, 44, 90)),
     "C4": dict(sym="cap", val="100nF", fp="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
                desc="Condensador ceramico 100 nF (104) de patitas, paso 5 mm (filtro de VBAT_SENSE)",
                pins={"1": ("1", "VBAT_SENSE"), "2": ("2", "GND")},
-               sch=(130, 160), pcb=(3.0, 49.7, 90)),
+               sch=(130, 160), pcb=(3.0, 52.7, 90)),
     "C5": dict(sym="cpol", val="4.7uF 16V", fp="Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder",
                desc="Tantalio 4.7 uF 16 V, 1206 / caso A (entrada del elevador)",
                pins={"1": ("+", "VSYS"), "2": ("-", "GND")},
-               sch=(105, 50), pcb=(36.4, 12.0, 90)),
+               sch=(105, 50), pcb=(39.4, 15, 90)),
 }
 
 # Posición de las referencias en serigrafía (x, y, rot); None = ocultar
@@ -120,7 +120,10 @@ REFPOS = {
 }
 
 # Zonas sin vías de unión (bajo la XIAO y bajo los textos de la cara inferior)
-SIN_COSTURAS = [(1.0, 51.0, 19.8, 72.5)] + [(3.0, y - 1.0, 35.0, y + 1.0) for y in (56.5, 58.7, 61.5, 63.0, 65.5, 67.0)]
+SIN_COSTURAS = [(1.0, 54.0, 19.8, 75.5)]
 
 # Piezas solo de PCB: agujeros de montaje M2
-AGUJEROS = [(2.6, 6.8), (35.4, 6.8), (2.6, 36.0)]
+AGUJEROS = [(2.6, 9.8), (44.4, 9.8), (2.6, 39.0)]
+
+# Referencias que no se imprimen (los rótulos de la placa ya las identifican)
+REF_OCULTAS = {"J1", "J2", "J3", "J5", "SW1", "U2"}
