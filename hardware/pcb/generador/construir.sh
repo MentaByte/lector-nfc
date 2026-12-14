@@ -11,5 +11,6 @@ TMP=generador/_tmp; mkdir -p $TMP
 /usr/bin/python3 generador/geom.py exportar lector_magico.kicad_pcb $TMP/geo.json
 $PY_ROUTER generador/router.py $TMP/geo.json $TMP/ruteo.json
 /usr/bin/python3 generador/geom.py importar lector_magico.kicad_pcb $TMP/ruteo.json
+/usr/bin/python3 generador/rotulos.py lector_magico.kicad_pcb
 /usr/bin/python3 generador/pulir.py lector_magico.kicad_pcb fabricacion/drc.txt
 /usr/bin/python3 generador/proyecto.py .

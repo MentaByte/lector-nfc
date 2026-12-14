@@ -1,6 +1,6 @@
 # PCB v1 del Lector Mágico
 
-PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **38 × 70 mm** donde se sueldan los módulos:
+PCB portadora de **2 capas** (FR4 1.6 mm, HASL) de **47 × 75.5 mm** donde se sueldan los módulos:
 XIAO ESP32-C3, cargador TP4056, elevador de 5 V, módulo de vibración y el lector PN5180 (por header). Sigue la
 especificación de `../pcb-prompt.md` y las medidas de `../medidas-modulos.md`.
 
@@ -35,7 +35,7 @@ Subir `lector_magico_gerbers_jlcpcb.zip` (o usar "Pedir PCB" desde EasyEDA) con:
 | Opción | Valor |
 |---|---|
 | Capas | 2 |
-| Dimensiones | 38 × 70 mm (las detecta del Gerber) |
+| Dimensiones | 47 × 75.5 mm (las detecta del Gerber) |
 | Espesor | 1.6 mm |
 | Acabado | HASL (con o sin plomo) |
 | Pista / separación mínima | 0.2 / 0.2 mm (de sobra para el proceso estándar) |
@@ -60,9 +60,15 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 - Plano de GND en las dos caras con vías de unión; la cara inferior queda casi entera de GND.
 - Vías de 0.5 mm de taladro (0.9 mm de diámetro; 1.0 mm en potencia): cumplen la regla por defecto
   de EasyEDA (taladro ≥ 0.5 mm) y el proceso estándar de JLCPCB sin costo extra. Van tapadas por la máscara.
-- 3 agujeros M2 (dos arriba, uno a la izquierda).
-- Serigrafía: pines de los headers, polaridad de la batería, ON/OFF, PROG, CARGA y
-  "U2: SOLO 5 V". Atrás: aviso de los pads A/B del elevador y de cortar los pines THT.
+- 4 agujeros de montaje. **H1 y H2 (3.5 mm)** coinciden con los 2 agujeros del PN5180 más cercanos a
+  su header: un tornillo M3 (o M2.5, con más holgura) y un separador unen lector y placa. **H3 y H4
+  (M2)** van en la franja derecha, fuera del lector. Las posiciones de H1/H2 salen de una foto con
+  calibrador: comprobar con la impresión 1:1 poniendo el lector encima antes de pedir.
+- Serigrafía con letra de **2 mm de alto y trazo de 0.33 mm** (reglas de JLCPCB: alto ≥ 1 mm, trazo
+  ≥ 0.15 mm, proporción 1:6 y 0.15 mm de separación a los pads; aquí se dejan ≥ 0.25 mm). Arriba:
+  referencias de las piezas sueltas (C1–C5, R1–R4, D1, Q1, U1, U3), pines de los headers, polaridad de
+  la batería y ON/OFF; ningún texto queda debajo de un módulo. Atrás: PROG y CARGA junto a los USB,
+  aviso "U2: SOLO 5V", pads A/B del elevador y cortar los pines THT. `generador/rotulos.py` los coloca.
 
 ## Antes de fabricar
 
@@ -77,10 +83,11 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
 
 - La batería va pegada atrás: **cortar al ras los pines THT** y poner cinta kapton o espuma entre la
   placa y la batería.
-- Orden sugerido: primero los SMD chicos (Q1, D1, R1–R4, C2–C5), después C1, SW1, J1 y los headers,
+- Orden sugerido: primero los SMD (Q1, D1, R1–R4 y C2–C5 en 1206), después C1, SW1, J1 y los headers,
   y al final los módulos. Con flux: estañar un pad, fijar la pieza, soldar el otro lado y repasar el primero.
 - Polaridad: **D1** con la franja (cátodo) hacia abajo, del lado de SW1/C3; **C1** con el "+" de la
-  serigrafía en el pad de abajo (el electrolítico tiene marcado el **negativo**); **Q1** con el pin solo a la derecha.
+  serigrafía en el pad de abajo (el electrolítico tiene marcado el **negativo**); **C3 y C5** (tantalio) con la franja, que en el
+  tantalio marca el **positivo**, hacia abajo; **Q1** con el pin solo a la derecha.
 - XIAO: soldar por los pines castellados (pads alargados hacia afuera).
 - TP4056 y elevador: un trozo de pin (o alambre) por cada agujero del módulo y de la placa.
 - PN5180: header macho en el módulo y hembra en J2, o soldado directo con pines para que quede más bajo.

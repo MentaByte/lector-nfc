@@ -27,7 +27,7 @@ def rect(x1, y1, x2, y2, layer, w=0.12):
 def text(kind, txt, x, y, layer, size=1.0, hide=False):
     h = " hide" if hide else ""
     return (f'  (fp_text {kind} "{txt}" (at {x:.3f} {y:.3f}) (layer "{layer}"){h} (tstamp {u()})\n'
-            f'    (effects (font (size {size} {size}) (thickness {size*0.15:.3f}))))\n')
+            f'    (effects (font (size {size} {size}) (thickness {size / 6:.3f}))))\n')
 
 
 def pad_tht(num, x, y, sx, sy, drill, shape="oval", offset=None):
@@ -140,12 +140,12 @@ def vibracion():
     for k, nm in enumerate(["GND", "LED", "MOT", "VCC"]):
         y = y0 + 2.54 * k
         b += pad_tht(str(k + 1), x0, y, 1.7, 1.7, 1.0, "rect" if k == 0 else "circle")
-        b += text("user", nm, x0 + 2.6, y, "F.SilkS", 0.8)
+        b += text("user", nm, x0 + 4.6, y, "F.SilkS", 2.0)
     b += rect(-W / 2, -H / 2, W / 2, H / 2, "F.Fab", 0.1)
     b += rect(-W / 2 - 0.25, -H / 2 - 0.25, W / 2 + 0.25, H / 2 + 0.25, "F.CrtYd", 0.05)
     b += rect(-W / 2, -H / 2, W / 2, H / 2, "F.SilkS")
-    b += text("user", "MODULO VIBRACION", 0, 6.0, "F.SilkS", 1.0)
-    b += text("user", "(cinta doble faz debajo)", 0, 8.0, "F.SilkS", 0.8)
+    b += text("user", "MODULO", 1.0, 6.5, "F.SilkS", 2.0)
+    b += text("user", "VIBRACION", 1.0, 9.5, "F.SilkS", 2.0)
     return footprint("VIBRACION_MODULO", "Modulo de vibracion 24 x 26 mm con header 1x4 2.54 mm (GND, LED, MOT, VCC)", b)
 
 

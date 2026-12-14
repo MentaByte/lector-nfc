@@ -73,12 +73,12 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 
 | Ref | Valor | Conexión | Para qué |
 |---|---|---|---|
-| R1 | 10 kΩ | PN_NSS → +3V3 | Mantiene el PN5180 inactivo al arrancar |
+| R1 | 20 kΩ | PN_NSS → +3V3 | Mantiene el PN5180 inactivo al arrancar |
 | C1 | 100 µF | +5V → GND | Picos de corriente del PN5180, junto a J2 |
 | C2 | 100 nF | +5V → GND | Desacople, junto a J2 |
-| C3 | 10 µF | +3V3 → GND | Desacople, junto a la XIAO |
-| R2 | 100 kΩ | Salida del interruptor → VBAT_SENSE | Opcional: divisor de batería |
-| R3 | 100 kΩ | VBAT_SENSE → GND | Opcional: divisor de batería |
+| C3 | 4.7 µF tantalio | +3V3 → GND | Desacople, junto a la XIAO |
+| R2 | 150 kΩ | Salida del interruptor → VBAT_SENSE | Opcional: divisor de batería |
+| R3 | 150 kΩ | VBAT_SENSE → GND | Opcional: divisor de batería |
 | C4 | 100 nF | VBAT_SENSE → GND | Opcional: filtra la lectura |
 
 ## Opcionales
@@ -87,4 +87,4 @@ El elevador viene de fábrica en 12 V: dejar los pads **A y B abiertos** (5 V) y
 |---|---|
 | J3 vibración (1x4) | GND, LED (sin conectar), MOT = VIBE, VCC = +3V3 |
 | J5 botones (1x3) | PLY = BTN1 (D7), GND, BT2 = BTN2 (D6); cada pulsador de la caja entre su pin y GND |
-| Q1 FDN340P + R4 100k | Interruptor de encendido: fuente = OUT+ del cargador, drenador = IN+ del elevador. SW1 une la compuerta a GND (encendido); R4 la sube a OUT+ (apagado) |
+| Q1 FDN340P + R4 150k | Interruptor de encendido: fuente = OUT+ del cargador, drenador = IN+ del elevador. SW1 une la compuerta a GND (encendido); R4 la sube a OUT+ (apagado) |
