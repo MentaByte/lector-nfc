@@ -136,8 +136,7 @@ def construir(proj):
         board.Add(fp)
 
     for i, (x, y, huella) in enumerate(AGUJEROS):
-        fp = pcbnew.FootprintLoad(os.path.join(KICAD_FP, "MountingHole.pretty"), huella)
-        fp.SetFPID(pcbnew.LIB_ID("MountingHole", huella))
+        fp = cargar_huella(huella if ":" in huella else "MountingHole:" + huella, proj)
         fp.SetReference(f"H{i+1}")
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)

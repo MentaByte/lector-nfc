@@ -40,7 +40,7 @@ COMP = {
     "U2": dict(sym="mod", val="Boost 5V", fp=f"{KL}:BOOST_MINI_5V",
                desc="Modulo elevador Multi-function Mini Boost configurado en 5 V (pads A y B abiertos)",
                pins={"1": ("IN+", "VSYS"), "2": ("IN-", "GND"), "3": ("OUT+", "+5V"), "4": ("OUT-", "GND")},
-               sch=(125, 50), pcb=(26.8, 18.4, 270)),
+               sch=(125, 50), pcb=(26.8, 17.4, 270)),
     "J1": dict(sym="conn", val="BATERIA", fp="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
                desc="Conector JST-PH 2.0 mm, 2 pines, vertical (bateria LiPo 1000-1100 mAh)",
                pins={"1": ("+", "VBAT"), "2": ("-", "GND")},
@@ -75,7 +75,7 @@ COMP = {
     "J5": dict(sym="conn", val="BOTONES", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
                desc="Header 1x3, 2.54 mm, botones de la caja (PLAY a GND, BTN2 a GND)",
                pins={"1": ("PLAY", "BTN1"), "2": ("GND", "GND"), "3": ("BTN2", "BTN2")},
-               sch=(225, 170), pcb=(36.0, 38.0, 0)),
+               sch=(225, 170), pcb=(36.0, 38.4, 0)),
 
     "R1": dict(sym="res", val="20k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 20 kOhm 1206 (pull-up de NSS)",
@@ -84,11 +84,11 @@ COMP = {
     "R2": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (divisor de bateria)",
                pins={"1": ("1", "VSYS"), "2": ("2", "VBAT_SENSE")},
-               sch=(110, 140), pcb=(27.6, 10.9, 0)),
+               sch=(110, 140), pcb=(27.6, 10.1, 0)),
     "R3": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (divisor de bateria)",
                pins={"1": ("1", "VBAT_SENSE"), "2": ("2", "GND")},
-               sch=(110, 160), pcb=(32.6, 10.9, 0)),
+               sch=(110, 160), pcb=(32.6, 10.1, 0)),
     "C1": dict(sym="cpol", val="100uF 16V", fp="Capacitor_SMD:CP_Elec_6.3x5.4",
                desc="Condensador electrolitico SMD 100 uF 16 V, 6.3 x 5.4 mm (picos del PN5180)",
                pins={"1": ("+", "+5V"), "2": ("-", "GND")},
@@ -126,7 +126,7 @@ SIN_COSTURAS = [(1.0, 54.0, 19.8, 75.5)]
 AGUJEROS = [  # (x, y, huella)
     # H1, H2: coinciden con los 2 agujeros del PN5180 cercanos al header (medidos en foto,
     # 24.3 mm del header y 34.4 mm entre sí); 3.5 mm para que un M3 pase con algo de holgura
-    (4.6, 26.5, "MountingHole_3.5mm"), (39.0, 26.5, "MountingHole_3.5mm"),
+    (4.6, 26.5, f"{KL}:AGUJERO_M3_PN5180"), (39.0, 26.5, f"{KL}:AGUJERO_M3_PN5180"),
     # H3, H4: franja derecha, fuera del lector
     (44.4, 9.8, "MountingHole_2.2mm_M2"), (44.4, 72.9, "MountingHole_2.2mm_M2")]
 

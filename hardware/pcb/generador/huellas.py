@@ -169,11 +169,27 @@ def sk12f14():
     return footprint("SW_SK12F14_G4", "Interruptor deslizante lateral SK12F14-G4, 3 pines paso 3.0 mm (ficha Vistronica)", b)
 
 
+def agujero_m3():
+    """Agujero sin metalizar de 3.5 mm para un tornillo M3 (o M2.5) que atraviesa la PCB y el PN5180.
+    Patio de 6 mm: cabeza M3 de 5.5 mm. (MountingHole_3.5mm de KiCad reserva 7.5 mm.)"""
+    def circ(r, layer, w):
+        return (f'  (fp_circle (center 0 0) (end {r} 0) (stroke (width {w}) (type solid)) (fill none) '
+                f'(layer "{layer}") (tstamp {u()}))\n')
+    b = text("reference", "REF**", 0, -4.0, "F.Fab")
+    b += text("value", "M3", 0, 4.0, "F.Fab")
+    b += (f'  (pad "" np_thru_hole circle (at 0 0) (size 3.5 3.5) (drill 3.5) '
+          f'(layers "*.Cu" "*.Mask") (tstamp {u()}))\n')
+    b += circ(2.75, "F.Fab", 0.1)
+    b += circ(3.0, "F.CrtYd", 0.05)
+    return footprint("AGUJERO_M3_PN5180", "Agujero 3.5 mm alineado con el PN5180, patio para cabeza M3", b,
+                     attr="exclude_from_pos_files exclude_from_bom")
+
+
 def escribir(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     for fn, txt in [("XIAO_ESP32C3_SMD", xiao()), ("TP4056_USBC_MINI", tp4056()),
                     ("BOOST_MINI_5V", boost()), ("VIBRACION_MODULO", vibracion()),
-                    ("SW_SK12F14_G4", sk12f14())]:
+                    ("SW_SK12F14_G4", sk12f14()), ("AGUJERO_M3_PN5180", agujero_m3())]:
         with open(os.path.join(dirpath, fn + ".kicad_mod"), "w") as f:
             f.write(txt)
 

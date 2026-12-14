@@ -40,7 +40,7 @@ def main(pos, out):
         for ref, c in COMP.items():
             w.writerow([ref, c["val"], c["desc"], c["fp"], c.get("lcsc", ""),
                         "A mano"])
-        w.writerow(["H1-H2", "M3", "Agujero 3.5 mm alineado con el PN5180 (2)", "MountingHole_3.5mm", "", "-"])
+        w.writerow(["H1-H2", "M3", "Agujero 3.5 mm alineado con el PN5180 (2)", "AGUJERO_M3_PN5180", "", "-"])
         w.writerow(["H3-H4", "M2", "Agujero de montaje 2.2 mm (2)", "MountingHole_2.2mm_M2", "", "-"])
 
 
