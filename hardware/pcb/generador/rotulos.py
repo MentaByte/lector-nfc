@@ -20,7 +20,10 @@ SEP_PAD = 0.25        # >= 0.15 de JLCPCB, con margen por usar cajas
 SEP_TXT = 0.1           # entre textos (no es regla de JLCPCB); deja leer filas a 2.54
 SEP_BORDE = 0.5
 MODULOS = {"U1", "U2", "U3", "J3", "J2"}
-PREFERIDO = {"C1": [(15.4, 9.6, 0), (15.4, 9.4, 0), (15.6, 9.8, 0)]}   # se colocan primero
+PREFERIDO = {"C1": [(15.3, 9.6, 0), (15.2, 9.6, 0)],      # se colocan primero, en este orden
+             "R1": [(18.35, 9.2, 90), (18.3, 9.2, 90)],
+             "R2": [(27.6, 8.1, 0), (27.6, 8.0, 0)],
+             "R3": [(32.6, 8.1, 0), (32.6, 8.0, 0)]}
 
 
 def mm(v):
@@ -204,7 +207,8 @@ def main(pcb):
             (fallas if oblig else opcionales).append(txt)
 
     # Referencias de las huellas
-    huellas = sorted(b.GetFootprints(), key=lambda f: (f.GetReference() not in PREFERIDO, f.GetReference() in MODULOS))
+    huellas = sorted(b.GetFootprints(), key=lambda f: (list(PREFERIDO).index(f.GetReference()) if f.GetReference() in PREFERIDO
+                                       else len(PREFERIDO) + (f.GetReference() in MODULOS)))
     for f in huellas:
         ref = f.GetReference()
         t = f.Reference()
