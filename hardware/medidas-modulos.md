@@ -40,13 +40,16 @@ ahora es 1x4 con el mismo orden.
 
 | Dato | Valor |
 |---|---|
-| Placa | ≈ 40 mm de ancho (lado del header) × ~65 mm de largo (estimado de la foto) |
+| Placa | **40 × 71 mm** (medido con calibrador) |
+| Agujeros cerca del header | 2, a ≈ 24.3 mm de la fila del header y ≈ 34.4 mm entre centros (≈ 2.6 mm de cada borde); Ø ≈ 3.2 mm (M3) |
+| Agujeros de la antena | 2, a ≈ 62 mm del header y ≈ 25.5 mm entre centros; caen bajo la XIAO y el TP4056, no se usan |
 | Header | 13 agujeros en fila, paso 2.54 mm, en un lado corto |
 | Orden (de un extremo al otro) | **5V, 3.3V, RST, NSS, MOSI, MISO, SCK, BUSY, GND, GPIO, IRQ, AUX, REQ** |
 | Antena | Bobina en el extremo opuesto al header, con 4 agujeros de montaje alrededor |
 
 Con el módulo boca arriba y el header hacia la PCB, el pin 5V queda a la izquierda: coincide con J2
-(pin 1 = 5V a la izquierda). El módulo sale hacia afuera de la PCB, así la antena no queda sobre cobre.
+(pin 1 = 5V a la izquierda). El módulo va por la **cara de atrás** de la PCB, encima de ella; H1 y H2 de la PCB coinciden con sus
+agujeros cercanos al header (medidas de foto: verificar con la impresión 1:1).
 
 ## Seeed XIAO ESP32-C3 (U1)
 

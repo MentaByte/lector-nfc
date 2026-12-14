@@ -135,9 +135,9 @@ def construir(proj):
             fp.SetProperty("LCSC", c["lcsc"])
         board.Add(fp)
 
-    for i, (x, y) in enumerate(AGUJEROS):
-        fp = pcbnew.FootprintLoad(os.path.join(KICAD_FP, "MountingHole.pretty"), "MountingHole_2.2mm_M2")
-        fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_2.2mm_M2"))
+    for i, (x, y, huella) in enumerate(AGUJEROS):
+        fp = pcbnew.FootprintLoad(os.path.join(KICAD_FP, "MountingHole.pretty"), huella)
+        fp.SetFPID(pcbnew.LIB_ID("MountingHole", huella))
         fp.SetReference(f"H{i+1}")
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)

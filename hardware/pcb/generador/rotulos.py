@@ -156,23 +156,25 @@ def colocar(mapa, t, lado, candidatos, que, ref=None, estricto=True):
 
 # Textos fijos de la placa: (texto, lado, x, y, ángulo, radio de búsqueda, eje, obligatorio)
 TEXTOS = [
-    ("5V", "F", 3.76, 4.5, 0, 1.5, None, True),
-    ("GND", "F", 24.08, 4.5, 0, 1.5, None, True),
-    ("REQ", "F", 34.24, 4.5, 0, 1.5, None, True),
-    ("ON", "F", 7.6, 31.5, 90, 2.0, None, True),
-    ("OFF", "F", 8.0, 24, 0, 2.0, None, True),
-    ("+", "F", 41.8, 29.4, 0, 1.0, None, True),
-    ("-", "F", 41.8, 26.8, 0, 1.0, None, True),
-    ("BAT", "F", 44.6, 28.1, 90, 2.0, "y", True),
-    ("PLY", "F", 40.6, 33.6, 0, 1.0, "x", True),
-    ("GND", "F", 40.6, 36.14, 0, 1.0, "x", True),
-    ("BT2", "F", 40.6, 38.68, 0, 1.0, "x", True),
+    ("5V", "F", 6.26, 4.5, 0, 1.5, None, True),
+    ("GND", "F", 26.58, 4.5, 0, 1.5, None, True),
+    ("REQ", "F", 36.74, 4.5, 0, 1.5, None, True),
+    ("ON", "F", 7.2, 18.6, 90, 1.5, None, True),
+    ("OFF", "F", 7.2, 11.8, 90, 1.5, None, True),
+    ("+", "F", 41.8, 34.3, 0, 1.0, None, True),
+    ("-", "F", 41.8, 31.7, 0, 1.0, None, True),
+    ("BAT", "F", 44.6, 33.0, 90, 2.0, "y", True),
+    ("PLY", "F", 40.6, 38.0, 0, 1.0, "x", True),
+    ("GND", "F", 40.6, 40.54, 0, 1.0, "x", True),
+    ("BT2", "F", 40.6, 43.08, 0, 1.0, "x", True),
     ("PROG", "B", 10.4, 73.0, 0, 1.5, None, True),
     ("CARGA", "B", 32.0, 73.0, 0, 1.5, None, True),
     ("U2: SOLO 5V", "F", 26.8, 18.4, 0, 3.0, None, False),
-    ("BOTONES", "F", 41.5, 42.2, 0, 2.0, None, False),
-    ("PN5180", "F", 18.0, 5.6, 0, 2.0, None, False),
+    ("BOTONES", "F", 41.5, 46.0, 0, 2.0, None, False),
+    ("PN5180", "F", 20.5, 5.6, 0, 2.0, None, False),
 ]
+# Textos que pueden ir dentro del patio de su pieza (junto a los pines, lejos del cuerpo)
+DUENO = {"ON": "SW1", "OFF": "SW1"}
 INFERIOR = ["LECTOR MAGICO v1", "MentaByte/lector-nfc", "U2: SOLO 5V", "(PADS A Y B ABIERTOS)",
             "MEDIR ANTES DEL PN5180", "CORTAR PINES AL RAS"]
 
@@ -201,7 +203,7 @@ def main(pcb):
     for txt, lado, x, y, ang, rad, eje, oblig in TEXTOS:
         t = nuevo(txt, lado)
         if colocar(mapa, t, lado, ((px, py, ang) for px, py in espiral(x, y, rad, solo=eje)), txt,
-                   estricto=lado == "F"):
+                   ref=DUENO.get(txt), estricto=lado == "F"):
             b.Add(t)
         else:
             (fallas if oblig else opcionales).append(txt)

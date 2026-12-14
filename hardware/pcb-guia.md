@@ -26,7 +26,7 @@ La especificación completa de la PCB v1 está en `pcb-prompt.md` y el diseño t
 - Pistas de potencia ≥ 0.5 mm (VBAT, VOUT, VSYS, +5V, GND). Señales 0.25 mm. SPI corto y directo.
 - Sin pull-downs en D8 y D9.
 - Plano de tierra en la capa inferior (excepto la zona de antena), con vías de unión.
-- Agujeros M2 (la v1 tiene 3).
+- Agujeros de montaje: la v1 tiene 4 (2 alineados con el PN5180 y 2 M2 en la franja derecha).
 - Serigrafía: nombres de pines, polaridad de batería, ON/OFF y
   "U2: SOLO 5 V, verificar antes de conectar el PN5180".
 

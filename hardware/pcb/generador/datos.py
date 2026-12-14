@@ -44,30 +44,30 @@ COMP = {
     "J1": dict(sym="conn", val="BATERIA", fp="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
                desc="Conector JST-PH 2.0 mm, 2 pines, vertical (bateria LiPo 1000-1100 mAh)",
                pins={"1": ("+", "VBAT"), "2": ("-", "GND")},
-               sch=(20, 50), pcb=(37.6, 29.1, 90)),
+               sch=(20, 50), pcb=(37.6, 34.0, 90)),
     "SW1": dict(sym="spdt", val="SK12F14-G4", fp=f"{KL}:SW_SK12F14_G4",
                 desc="Interruptor deslizante SPDT lateral THT SK12F14-G4 (3 pines a 3 mm); solo maneja la compuerta de Q1",
                 pins={"1": ("ON", "GND"), "2": ("COM", "GATE"), "3": ("OFF", None)},
-                sch=(85, 50), pcb=(2.85, 28.6, 90)),
+                sch=(85, 50), pcb=(2.85, 14.8, 90)),
     "Q1": dict(sym="pmos", val="FDN340P", fp="Package_TO_SOT_SMD:SOT-23",
                desc="MOSFET canal P 20 V 2 A, SuperSOT-3/SOT-23 (FDN340P; sirve AO3401A) (interruptor de encendido)",
                pins={"1": ("G", "GATE"), "2": ("S", "VOUT"), "3": ("D", "VSYS")},
-               sch=(96, 70), pcb=(35.8, 46.6, 0)),
+               sch=(96, 70), pcb=(35.8, 49.0, 0)),
     "R4": dict(sym="res", val="150k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 150 kOhm 1206 (mantiene Q1 apagado)",
                pins={"1": ("1", "VOUT"), "2": ("2", "GATE")},
-               sch=(80, 75), pcb=(39.5, 46.6, 90)),
+               sch=(80, 75), pcb=(39.5, 49.0, 90)),
     "D1": dict(sym="diode", val="SS14", fp="Diode_SMD:D_SMA",
                desc="Diodo Schottky 40 V 1 A, SMA / DO-214AC (SS14)",
                pins={"1": ("K", "5V_XIAO"), "2": ("A", "+5V")},
-               sch=(165, 50), pcb=(2.6, 17, 90)),
+               sch=(165, 50), pcb=(2.6, 33.5, 90)),
     "J2": dict(sym="mod", val="PN5180", fp="Connector_PinSocket_2.54mm:PinSocket_1x13_P2.54mm_Vertical",
                desc="Header hembra 1x13, 2.54 mm, para el modulo PN5180",
                pins={"1": ("+5V", "+5V"), "2": ("+3.3V", "+3V3"), "3": ("RST", "PN_RST"),
                      "4": ("NSS", "PN_NSS"), "5": ("MOSI", "SPI_MOSI"), "6": ("MISO", "SPI_MISO"),
                      "7": ("SCK", "SPI_SCK"), "8": ("BUSY", "PN_BUSY"), "9": ("GND", "GND"),
                      "10": ("GPIO", None), "11": ("IRQ", None), "12": ("AUX", None), "13": ("REQ", None)},
-               sch=(225, 100), pcb=(3.76, 2.2, 90)),
+               sch=(225, 100), pcb=(6.26, 2.2, 90)),
     "J3": dict(sym="conn", val="VIBRACION", fp=f"{KL}:VIBRACION_MODULO",
                desc="Modulo de vibracion 24x26 mm montado plano con header 1x4 (GND, LED, MOT, VCC)",
                pins={"1": ("GND", "GND"), "2": ("LED", None), "3": ("MOT", "VIBE"), "4": ("VCC", "+3V3")},
@@ -75,7 +75,7 @@ COMP = {
     "J5": dict(sym="conn", val="BOTONES", fp="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
                desc="Header 1x3, 2.54 mm, botones de la caja (PLAY a GND, BTN2 a GND)",
                pins={"1": ("PLAY", "BTN1"), "2": ("GND", "GND"), "3": ("BTN2", "BTN2")},
-               sch=(225, 170), pcb=(36.0, 33.6, 0)),
+               sch=(225, 170), pcb=(36.0, 38.0, 0)),
 
     "R1": dict(sym="res", val="20k", fp="Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
                desc="Resistencia 20 kOhm 1206 (pull-up de NSS)",
@@ -96,7 +96,7 @@ COMP = {
     "C2": dict(sym="cap", val="100nF", fp="Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
                desc="Condensador ceramico 100 nF (104) de patitas, paso 5 mm",
                pins={"1": ("1", "+5V"), "2": ("2", "GND")},
-               sch=(210, 50), pcb=(6.2, 8.6, 0)),
+               sch=(210, 50), pcb=(8.2, 8.6, 0)),
     "C3": dict(sym="cpol", val="4.7uF 16V", fp="Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder",
                desc="Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",
                pins={"1": ("+", "+3V3"), "2": ("-", "GND")},
@@ -123,7 +123,12 @@ REFPOS = {
 SIN_COSTURAS = [(1.0, 54.0, 19.8, 75.5)]
 
 # Piezas solo de PCB: agujeros de montaje M2
-AGUJEROS = [(2.6, 9.8), (44.4, 9.8), (2.6, 39.0)]
+AGUJEROS = [  # (x, y, huella)
+    # H1, H2: coinciden con los 2 agujeros del PN5180 cercanos al header (medidos en foto,
+    # 24.3 mm del header y 34.4 mm entre sí); 3.5 mm para que un M3 pase con algo de holgura
+    (4.6, 26.5, "MountingHole_3.5mm"), (39.0, 26.5, "MountingHole_3.5mm"),
+    # H3, H4: franja derecha, fuera del lector
+    (44.4, 9.8, "MountingHole_2.2mm_M2"), (44.4, 72.9, "MountingHole_2.2mm_M2")]
 
 # Referencias que no se imprimen (los rótulos de la placa ya las identifican)
 REF_OCULTAS = {"J1", "J2", "J3", "J5", "SW1", "U2"}
