@@ -16,14 +16,14 @@ from datos import ORIGEN, ANCHO, ALTO, REF_OCULTAS  # noqa: E402
 
 ALTO_TXT = 2.0
 TRAZO = 0.33          # 1:6
-SEP_PAD = 0.25        # >= 0.15 de JLCPCB, con margen por usar cajas
+SEP_PAD = 0.2         # >= 0.15 de JLCPCB (las cajas de texto son del trazo real)
 SEP_TXT = 0.1           # entre textos (no es regla de JLCPCB); deja leer filas a 2.54
 SEP_BORDE = 0.5
 MODULOS = {"U1", "U2", "U3", "J3", "J2"}
 PREFERIDO = {"C1": [(15.3, 9.6, 0), (15.2, 9.6, 0)],      # se colocan primero, en este orden
              "R1": [(18.35, 9.2, 90), (18.3, 9.2, 90)],
-             "R2": [(27.6, 7.8, 0), (27.6, 7.7, 0)],
-             "R3": [(32.6, 7.8, 0), (32.6, 7.7, 0)]}
+             "R2": [(27.6, 7.85, 0), (27.6, 7.8, 0)],
+             "R3": [(32.6, 7.85, 0), (32.6, 7.8, 0)]}
 
 
 def mm(v):
@@ -174,7 +174,7 @@ TEXTOS = [
     ("PN5180", "F", 20.5, 5.6, 0, 2.0, None, False),
 ]
 # Textos que pueden ir dentro del patio de su pieza (junto a los pines, lejos del cuerpo)
-DUENO = {"ON": "SW1", "OFF": "SW1"}
+DUENO = {"ON": "SW1", "OFF": "SW1", "5V": "J2", "GND": "J2", "REQ": "J2"}
 INFERIOR = ["LECTOR MAGICO v1", "MentaByte/lector-nfc", "U2: SOLO 5V", "(PADS A Y B ABIERTOS)",
             "MEDIR ANTES DEL PN5180", "CORTAR PINES AL RAS"]
 

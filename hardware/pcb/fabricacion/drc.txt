@@ -1,58 +1,55 @@
 ** Drc report for lector_magico.kicad_pcb **
-** Created on 2026-12-14 16:23:19 **
+** Created on 2026-12-14 17:05:33 **
 
-** Found 17 DRC violations **
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(122.0000 mm, 109.2000 mm): Footprint R1
+** Found 16 DRC violations **
 [lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
     Local override; Severity: warning
-    @(102.6000 mm, 139.0000 mm): Footprint H3
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(136.0000 mm, 133.6000 mm): Footprint J5
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(144.4000 mm, 109.8000 mm): Footprint H2
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(139.5000 mm, 146.6000 mm): Footprint R4
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(106.2000 mm, 108.6000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(127.6000 mm, 110.9000 mm): Footprint R2
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
-    Local override; Severity: warning
-    @(111.7000 mm, 115.0000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
-    Local override; Severity: warning
-    @(135.8000 mm, 146.6000 mm): Footprint Q1
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
-    Local override; Severity: warning
-    @(103.7600 mm, 102.2000 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_Tantalum_SMD'.
-    Local override; Severity: warning
-    @(139.4000 mm, 115.0000 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(102.6000 mm, 109.8000 mm): Footprint H1
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(132.6000 mm, 110.9000 mm): Footprint R3
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_Tantalum_SMD'.
-    Local override; Severity: warning
-    @(103.0000 mm, 144.0000 mm): Footprint C3
-[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
-    Local override; Severity: warning
-    @(102.6000 mm, 117.0000 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
-    Local override; Severity: warning
-    @(137.6000 mm, 129.1000 mm): Footprint J1
+    @(144.4000 mm, 172.9000 mm): Footprint H4
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
     @(103.0000 mm, 152.7000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(135.8000 mm, 149.0000 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(108.2000 mm, 108.6000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_Tantalum_SMD'.
+    Local override; Severity: warning
+    @(139.4000 mm, 115.0000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_Tantalum_SMD'.
+    Local override; Severity: warning
+    @(103.0000 mm, 144.0000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(132.6000 mm, 110.1000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(139.5000 mm, 149.0000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(127.6000 mm, 110.1000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(102.6000 mm, 133.5000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(111.7000 mm, 115.0000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(136.0000 mm, 138.4000 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    Local override; Severity: warning
+    @(106.2600 mm, 102.2000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(144.4000 mm, 109.8000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
+    Local override; Severity: warning
+    @(137.6000 mm, 134.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(122.0000 mm, 109.2000 mm): Footprint R1
 
 ** Found 0 unconnected pads **
 

@@ -18,4 +18,5 @@ C2,100nF,"Condensador ceramico 100 nF (104) de patitas, paso 5 mm",Capacitor_THT
 C3,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (desacople 3V3)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
 C4,100nF,"Condensador ceramico 100 nF (104) de patitas, paso 5 mm (filtro de VBAT_SENSE)",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,,A mano
 C5,4.7uF 16V,"Tantalio 4.7 uF 16 V, 1206 / caso A (entrada del elevador)",Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A_Pad1.58x1.35mm_HandSolder,,A mano
-H1-H3,M2,Agujero de montaje 2.2 mm (3),MountingHole_2.2mm_M2,,-
+H1-H2,M3,Agujero 3.5 mm alineado con el PN5180 (2),AGUJERO_M3_PN5180,,-
+H3-H4,M2,Agujero de montaje 2.2 mm (2),MountingHole_2.2mm_M2,,-
