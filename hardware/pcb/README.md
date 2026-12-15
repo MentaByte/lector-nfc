@@ -64,8 +64,9 @@ pero con tan pocas piezas el costo fijo (~US$45) no vale la pena.
   su header: un tornillo M3 (o M2.5, con más holgura) y un separador unen lector y placa. **H3 y H4
   (M2)** van en la franja derecha, fuera del lector. Las posiciones de H1/H2 salen de una foto con
   calibrador: comprobar con la impresión 1:1 poniendo el lector encima antes de pedir.
-- Serigrafía con letra de **2 mm de alto y trazo de 0.33 mm** (reglas de JLCPCB: alto ≥ 1 mm, trazo
-  ≥ 0.15 mm, proporción 1:6 y 0.15 mm de separación a los pads; aquí se dejan ≥ 0.25 mm). Arriba:
+- Serigrafía con letra de **2 mm de alto y trazo de 0.16 mm** (reglas de JLCPCB: alto ≥ 1 mm, trazo
+  ≥ 0.15 mm y 0.15 mm de separación a los pads; aquí se dejan ≥ 0.2 mm). JLCPCB sugiere proporción
+  trazo:alto 1:6 (0.33 mm para 2 mm); se eligió 0.16 mm por preferencia: más fino, sobre el mínimo. Arriba:
   referencias de las piezas sueltas (C1–C5, R1–R4, D1, Q1, U1, U3), pines de los headers, polaridad de
   la batería y ON/OFF; ningún texto queda debajo de un módulo. Atrás: PROG y CARGA junto a los USB,
   aviso "U2: SOLO 5V", pads A/B del elevador y cortar los pines THT. `generador/rotulos.py` los coloca.

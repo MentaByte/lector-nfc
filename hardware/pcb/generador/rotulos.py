@@ -1,7 +1,8 @@
 """Coloca la serigrafía (textos y referencias) con letra de 2 mm.
 
 Reglas de JLCPCB (pcb-capabilities, sección Legend): trazo >= 0.15 mm, alto >= 1.0 mm,
-proporción ancho:alto 1:6 y 0.15 mm entre serigrafía y pads. Aquí: alto 2.0 mm, trazo 0.33 mm.
+proporción ancho:alto 1:6 y 0.15 mm entre serigrafía y pads. Aquí: alto 2.0 mm y trazo 0.16 mm
+(preferencia del usuario: más fino que la proporción 1:6 sugerida, pero sobre el mínimo de 0.15 mm).
 
 Cada texto se prueba en posiciones candidatas y se queda en la primera que no toca pads,
 agujeros, bordes, contornos de serigrafía de las huellas ni otros textos.
@@ -15,7 +16,7 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from datos import ORIGEN, ANCHO, ALTO, REF_OCULTAS  # noqa: E402
 
 ALTO_TXT = 2.0
-TRAZO = 0.33          # 1:6
+TRAZO = 0.16          # >= 0.15 de JLCPCB
 SEP_PAD = 0.2         # >= 0.15 de JLCPCB (las cajas de texto son del trazo real)
 SEP_TXT = 0.1           # entre textos (no es regla de JLCPCB); deja leer filas a 2.54
 SEP_BORDE = 0.5
@@ -188,6 +189,10 @@ def main(pcb):
     # Las referencias no van como obstáculos: se colocan aquí
     for f in b.GetFootprints():
         f.Value().SetVisible(False)
+        # Textos propios de las huellas (pines del módulo de vibración, etc.): mismo trazo
+        for g in f.GraphicalItems():
+            if g.GetClass() in ("FP_TEXT", "PCB_TEXT") and g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                g.SetTextThickness(mm(TRAZO))
     mapa = Mapa(b)
     fallas, opcionales = [], []
 

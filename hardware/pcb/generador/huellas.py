@@ -27,7 +27,7 @@ def rect(x1, y1, x2, y2, layer, w=0.12):
 def text(kind, txt, x, y, layer, size=1.0, hide=False):
     h = " hide" if hide else ""
     return (f'  (fp_text {kind} "{txt}" (at {x:.3f} {y:.3f}) (layer "{layer}"){h} (tstamp {u()})\n'
-            f'    (effects (font (size {size} {size}) (thickness {size / 6:.3f}))))\n')
+            f'    (effects (font (size {size} {size}) (thickness {min(0.16, size / 6):.3f}))))\n')
 
 
 def pad_tht(num, x, y, sx, sy, drill, shape="oval", offset=None):
